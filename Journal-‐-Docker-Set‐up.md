@@ -123,5 +123,5 @@ Upon successfully signing into the RStudio server, the user now has access to an
 - Process seems more convoluted than using virtual environments in Python
 - I will use the Docker application for all development in this course
 
-# Cross References
+# References
 - https://docs.docker.com/desktop/setup/install/mac-install/
