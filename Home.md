@@ -10,7 +10,7 @@ This GitHub repository wiki functions as a centralized resource for journal entr
 
 **Program:** Bioinformatics & Computational Biology, Computer Science
 
-**Email:** sophiamjia.li@gmail.com
+**Email:** sophiamjia.li@mail.utoronto.ca
 
 ## Journal Entries
 
