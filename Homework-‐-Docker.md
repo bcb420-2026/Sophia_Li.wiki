@@ -1,6 +1,10 @@
 # Objective
 
+Demonstrate proficiency with Docker by adding to the course base image.
+
 # Duration
+
+
 
 # Procedure
 
@@ -14,6 +18,8 @@
 
 # Results
 
-# Conclusions & Outlook
+# Conclusions
+
+# Outlook
 
 # References
