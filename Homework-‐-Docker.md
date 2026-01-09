@@ -4,7 +4,7 @@ Demonstrate proficiency with Docker by adding to the course base image.
 
 # Duration
 
-**Estimate:** 1.0 h; **Actual:** 1.0 h; **Date Start:** 2026-01-08; **Date End:** 2026-01-08
+**Estimate:** 1.5 h; **Actual:** 2.0 h; **Date Start:** 2026-01-08; **Date End:** 2026-01-08
 
 # Procedure
 
@@ -66,7 +66,7 @@ docker build -t bcb420-hw-image .
 - Defines the current working directory as the host for the standard RStudio path in the container
 
 ```
-docker run --name bcb420_hw \
+docker run --name bcb420-hw \
   -e PASSWORD=bubbles \
   -v /Users/sophiali/Desktop/BCB420/Sophia_Li/homework:/home/rstudio/homework \
   -p 8787:8787 \
@@ -83,6 +83,8 @@ http://localhost:8787
 - Logged into the RStudio session with username `rstudio` and password `bubbles`
 
 ## 2. R Coding Exercise
+
+### 2.1 Simple Differential Expression Analysis
 
 - Navigated to the `Home/homework/hw-image` directory
 - Created an R Notebook called `notebook.Rmd` containing the following contents (reformatted for wiki)
@@ -103,6 +105,25 @@ cond_mean <- rowMeans(m[, 1:5])
 ctrl_mean <- rowMeans(m[, 6:10])
 
 fold_change <- cond_mean / ctrl_mean
+```
+
+### 2.2 Pushing to GitHub
+
+- Pushed the Dockerfile and R Markdown file to GitHub using the command-line
+
+```
+cd /Users/sophiali/Desktop/BCB420/Sophia_Li/homework/hw-image
+git add Dockerfile notebook.Rmd
+git commit -m "Added Docker homework files"
+git push
+```
+
+### 2.3 Terminating Container Session
+
+- Stopped the container session using the command-line
+
+```
+docker stop bcb420-hw
 ```
 
 # Results
