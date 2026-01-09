@@ -2,7 +2,7 @@
 
 This GitHub repository wiki functions as a centralized resource for journal entries and homework submissions to the course BCB420H1 - Computational Systems Biology at the University of Toronto. The `Journal Entries` and `Homework Assignments` subsections will be actively updated throughout the spring semester to iteratively track progress.
 
-### Student Information
+## Student Information
 
 **Name:** Sophia Li
 **Year:** 4
