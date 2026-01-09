@@ -5,7 +5,7 @@
 Install and initialize Docker and the course image.
 
 ## Duration
-**Estimate:** 0.5 h; **Actual:** 0.5 h; **Date Start:** 2026-01-08; **Date End:** 2026-01-08
+**Estimate:** 0.5 h; **Actual:** 1.5 h; **Date Start:** 2026-01-08; **Date End:** 2026-01-08
 
 # Procedure
 
