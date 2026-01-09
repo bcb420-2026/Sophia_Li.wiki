@@ -5,8 +5,11 @@ This GitHub repository wiki functions as a centralized resource for journal entr
 ## Student Information
 
 **Name:** Sophia Li
+
 **Year:** 4
+
 **Program:** Bioinformatics & Computational Biology, Computer Science
+
 **Email:** sophiamjia.li@gmail.com
 
 ## Journal Entries
