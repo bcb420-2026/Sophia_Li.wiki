@@ -4,13 +4,12 @@ This GitHub repository wiki functions as a centralized resource for journal entr
 
 ## Student Information
 
-**Name:** Sophia Li
-
-**Year:** 4
-
-**Program:** Bioinformatics & Computational Biology, Computer Science
-
+**Name:** Sophia Li <br>
+**Program:** Bioinformatics & Computational Biology (Specialist), Computer Science (Major)<br>
+**Year:** 4 <br>
 **Email:** sophiamjia.li@mail.utoronto.ca
+
+**Course:** BCB420H1 - 2026 Winter
 
 ## Journal Entries
 
