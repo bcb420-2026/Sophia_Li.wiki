@@ -6,7 +6,7 @@ Prepare for the BCB420H1 quiz 1 by working through the first module of the provi
 
 **Estimate:** 1.5 h; **Actual:** 1.5 h; **Date Start:** 2026-01-12; **Date End:** 2026-01-12
 
-# Insights
+# Notes
 
 The following sections are organized to follow the existing subsections in the course wiki. The notes taken are not comprehensive and reflects what the author deems is most important and relevant for their existing working knowledge of each section topic.
 
@@ -52,6 +52,8 @@ A large portion of this section is not applicable towards the GitHub implementat
 - insert syntax-highlighted code blocks by including a language identifier after the fenced code blocks ` ```language text``` `
 
 ## 3. Insights
+- maintain an `Insights` page to record high-level ideas and insights of the course
+- record interesting observations about the course, material, or anything inspiring
 
 ## 4. Plagiarism and Academic Integrity
 
