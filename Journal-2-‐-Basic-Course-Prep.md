@@ -51,26 +51,28 @@ A large portion of this section is not applicable towards the GitHub implementat
 - include only compressed images (`.gif`, `jpg`, `.png`) rather than uncompressed (`.tiff`, `bmp`)
 - insert syntax-highlighted code blocks by including a language identifier after the fenced code blocks ` ```language text``` `
 
-## 3. Plagiarism and Academic Integrity
+## 3. Insights
 
-### 3.1 Referencing Guidelines
+## 4. Plagiarism and Academic Integrity
+
+### 4.1 Referencing Guidelines
 - use the APA citation format for the course
 - embed citations in informal content by contextualizing attributions with "inspired by...", "see also...", etc.
 - citations in R are placed directly into the code in a comment
 - image citations must include author and context in addition to its URL
 - code that is copied or referenced is cited using a link to the post and the author name
 
-### 3.2 What to Reference
+### 4.2 What to Reference
 - reference any material that is not an original contribution for this course
 - reference your own work from previous courses if used
 
-## 4. Data Backup Best Practice
+## 5. Data Backup Best Practice
 
-## 5. Network Etiquette
+## 6. Network Etiquette
 
-## 6. Technical Questions
+## 7. Technical Questions
 
-## 7. Information Sources for Bioinformatics
+## 8. Information Sources for Bioinformatics
 
 # Results
 
