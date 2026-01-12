@@ -20,6 +20,8 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 1. [Docker Set-up](https://github.com/bcb420-2026/Sophia_Li/wiki/Docker-Set%E2%80%90up)
 
+2. [Basic Course Prep](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-2-%E2%80%90-Basic-Course-Prep)
+
 ## Homework Assignments
 
 1. [Docker](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-%E2%80%90-Docker-Set%E2%80%90up)
