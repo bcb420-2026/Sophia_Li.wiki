@@ -12,17 +12,39 @@ The following sections are organized to follow the existing subsections in the c
 
 ## 1. Wiki - Editing
 
-A large portion of this section is not applicable towards the GitHub implementation of the wiki for the 2026 Winter session of BCB420H1.
+A large portion of this section is not applicable towards the GitHub implementation of the wiki for the 2026 Winter session of BCB420H1. When possible, the GitHub `Markdown` edit mode equivalents are mentioned.
 
 ### 1.1 Basics of Wiki
 
 - wiki: collection of pages that can be viewed, edited, and created from a web-browser
 - edit pages through their wikitext, editable source code used to produce the web-page
 - all page edits and versions are stored in the main database for as long as the wiki exists
+- revert a page to a previous state by selecting `Page history` when editing a page
 
 ### 1.2 Text Formatting
 
-- emphasize text using `**text**` ''text''
+- emphasize text using `**text**`; note that strength of emphasis is not supported in the `Markdown` edit mode
+- italicize text using `_text_`
+- start a new paragraph by including an empty line; a newline will be wrapped
+- insert a coding block by surrounding the text with ` ``` text ``` `; supports multi-line text blocks
+- begin a bulleted list using either `-` or `*`
+- begin numbered lists manually using `1.`; using `#` is not supported in `Markdown` for numbering and registers as a header
+- signatures are not supported in the GitHub wikimedia implementation; neither `Markdown` or `MediaWiki` edit modes
+- insert a hyperlink using the format `[text](url)`
+
+### 1.3 HTML Tags
+- break lines without starting a new paragraph by using the `<br>` tag
+- highlight text or code by surrounding the text with `<tt>text</tt>`
+- insert superscript and subscript by surrounding the script with `<sup>text</sup>` or `<sub>text</sub>`
+
+### 1.3 Sections and Subsections
+- denote headers using one to four `#` to prefix the header text
+- insert a horizontal divider with `***` on an empty line
+
+
+1. 
+
+
 
 
 ## 2. Your Course Journal
