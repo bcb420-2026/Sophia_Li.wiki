@@ -10,12 +10,4 @@ Document high-level ideas, observations, experiences, and insights with the cour
 - for example: there seems to be an issue with versioning on the course GitHub; the `Insights` section only exists in [this](https://bcb420-2026.github.io/General_course_prep/insights.html) version of the course wiki, but it lacks the rest of the sections; however, [this](https://bcb420-2026.github.io/General_course_prep/) version is missing the `Insights` section but has the rest of the sections
 - the wiki material references old marking schemes, syllabus versions, and assignments which makes it hard to determine what should be accurately referenced for this iteration of the course
 
-### 1.1 xxx
-
-## 2. xxx
-
-### 2.1 xxx
-
-
-
 # References
