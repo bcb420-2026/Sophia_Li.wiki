@@ -14,6 +14,8 @@ This GitHub repository wiki functions as a centralized resource for journal entr
 
 ## Journal Entries
 
+Journal entries are numbered chronologically to maintain the flow of progress throughout the course.
+
 0. [Template](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-Entry-%E2%80%90-Template)
 
 1. [Docker Set-up](https://github.com/bcb420-2026/Sophia_Li/wiki/Docker-Set%E2%80%90up)
