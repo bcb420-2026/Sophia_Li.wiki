@@ -69,17 +69,39 @@ A large portion of this section is not applicable towards the GitHub implementat
 - reference your own work from previous courses if used
 
 ## 5. Data Backup Best Practice
+- regularly backup hard-drives; for MacBooks, use the native `Time Machine`
+- optionally keep an external and/or virtual backup
 
 ## 6. Network Etiquette
+- section largely outdated as the course has migrated to using the GitHub wiki feature (no mailing list)
+- avoid thread hijacking: do not ask new, unrelated questions in the reply to an older thread, create a new thread
+- do not attach screenshots of errors, instead copy-paste code and text
+- no need to directly address professors or include generic salutations for the sake of brevity
 
 ## 7. Technical Questions
+- reference the [R Posting Guide](https://www.r-project.org/posting-guide.html) for using the R mailing lists
+- reference [How to create a Minimal, Reproducible Example](https://stackoverflow.com/help/minimal-reproducible-example) for using StackOverflow and general advice for creating MWEs
+- reference [How to Ask Questions the Smart Way](http://www.catb.org/~esr/faqs/smart-questions.html) for general advice
 
 ## 8. Information Sources for Bioinformatics
 
-# Results
+### 8.1 General Sources
+- reference [Bioinformatics Concepts](https://bcb420-2026.github.io/General_course_prep/boris_docs/FND-BIN-Concepts.pdf) for general observations on Bioinformatics
+- reference [Bioinformatics Sources](https://bcb420-2026.github.io/General_course_prep/boris_docs/BIN-Info_sources.pdf) for general observations on common Bioinformatics sources
+
+### 8.2 Journals
+- reference the [Nucleic Acids Research Journal (NAR)](https://bcb420-2026.github.io/General_course_prep/boris_docs/BIN-Info_sources.pdf), Volume 54, Issue 1 (13 January 2026)
+- the Bioinformatics links directory has been discontinued
+
+### 8.3 Forums
+- reference [BioStars](https://www.biostars.org/) for general bioinformatics, computational, and systems biology questions
+- reference [StackOverflow](https://stackoverflow.com/questions/tagged/r) for R-related questions
+- reference [BioConductor Support](https://www.bioconductor.org/help/support/) for questions regarding the BioConductor project
+- reference [Cross Validated](https://stats.stackexchange.com/) for statistics questions on Stack-exchange
 
 # Conclusions
-
-# Outlook
+- I am now familiar with the general course layout and expectations
+- resources, journals, and forums are presented for use throughout the course
 
 # References
+- https://bcb420-2026.github.io/General_course_prep/
