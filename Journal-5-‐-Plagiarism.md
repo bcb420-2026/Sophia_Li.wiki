@@ -8,6 +8,8 @@ Prepare for the BCB420H1 course by working through the `Plagiarism and Academic 
 
 # Insights
 
+This course operates using a full-disclosure policy.
+
 ## 1. Referencing Guidelines
 - use the APA citation format for the course
 - embed citations in informal content by contextualizing attributions with "inspired by...", "see also...", etc.
