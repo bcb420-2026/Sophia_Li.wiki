@@ -13,9 +13,9 @@ This GitHub repository wiki functions as a centralized resource for journal entr
 
 ## General
 
-[Template](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-Entry-%E2%80%90-Template)
+[Template](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-Entry-%E2%80%90-Template): general template for journal entries using the `Markdown` edit mode
 
-[Insights](https://github.com/bcb420-2026/Sophia_Li/wiki/General-%E2%80%90-Insights)
+[Insights](https://github.com/bcb420-2026/Sophia_Li/wiki/General-%E2%80%90-Insights): collection of insights and learning experiences throughout the course
 
 ## Journal Entries
 
