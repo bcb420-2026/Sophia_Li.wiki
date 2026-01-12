@@ -6,7 +6,7 @@ Prepare for the BCB420H1 quiz 1 by working through the first module of the provi
 
 **Estimate:** 1.5 h; **Actual:** 1.5 h; **Date Start:** 2026-01-12; **Date End:** 2026-01-12
 
-# Procedure
+# Notes
 
 ## 1. xxx
 
