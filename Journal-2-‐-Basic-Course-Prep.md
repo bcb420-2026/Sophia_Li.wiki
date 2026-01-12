@@ -1,6 +1,6 @@
 # Objective
 
-Prepare for the BCB420H1 quiz 1 by working through the first module of the provided preparatory material: [Basic Course Prep](https://bcb420-2026.github.io/General_course_prep/). Note that the `plagiarism` section additionally has its own dedicated journal entry as per course instructions.
+Prepare for the BCB420H1 Quiz 1 by working through the first module of the provided preparatory material: [Basic Course Prep](https://bcb420-2026.github.io/General_course_prep/). Note that the `plagiarism` section additionally has its own dedicated journal entry as per course instructions.
 
 # Duration
 
