@@ -29,7 +29,7 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 4. _Bioinformatics Basics_
 
-5. 
+5. [Plagiarism](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-5-%E2%80%90-Plagiarism)
 
 ## Homework Assignments
 
