@@ -86,6 +86,7 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 
 ### 6.3 Vectorized Operations
 - base operations are vectorized by default and will be performed on every element of the vector
+- when in doubt, just call functions directly if its parameterized
 
 ## 7. DataFrames
 
