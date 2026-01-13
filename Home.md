@@ -17,6 +17,8 @@ This GitHub repository wiki functions as a centralized resource for journal entr
 
 [Insights](https://github.com/bcb420-2026/Sophia_Li/wiki/General-%E2%80%90-Insights): collection of insights and learning experiences throughout the course
 
+[Quickstart](https://github.com/bcb420-2026/Sophia_Li/wiki/General-%E2%80%90-Quickstart): reference instructions for initializing a standard working environment
+
 ## Journal Entries
 
 Journal entries are numbered chronologically to maintain the flow of progress throughout the course.
