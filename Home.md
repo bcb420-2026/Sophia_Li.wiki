@@ -25,6 +25,12 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 2. [Basic Course Prep](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-2-%E2%80%90-Basic-Course-Prep)
 
+3. [R Basics](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-3-%E2%80%90-R-Basics)
+
+4. _Bioinformatics Basics_
+
+5. 
+
 ## Homework Assignments
 
 1. [Docker](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-%E2%80%90-Docker-Set%E2%80%90up)
