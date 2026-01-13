@@ -90,11 +90,46 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 
 ## 7. DataFrames
 
+### 7.1 Basic Properties
+- rows are samples, columns are variables; both are named, such as `rownames(x)`
+- columns can be accessed using their variable name, such as `x$variable`, or indexed by their name, such as `x[, "size"]`
+- rows are indexed by their name, such as `x['sample1', ]`
+- columns are able to be different data types (unlike vectors and matrices)
+
+### 7.2 Basic Operations
+- read tables into a dataframe using `read.table(path = "", sep = "\t", header = TRUE, stringsAsFactors = FALSE)`
+- remove and pop rows by negating the index, such as `x[-2, 1]`, and add it back using `rbind(x, y)`
+- add a new row by binding a new dataframe instance, such as `rbind(x, data.frame(variable = ""))
+
 ## 8. Lists
+
+### 8.1 Basic Properties
+- elements are accessed through their index in double square brackets, or by directly referencing the variable name, such as `x[[1]]` or `x$variable`
+
+### 8.2 Basic Operations
+- initialize lists with named elements, such as `list(var_a = "", var_b = 0, var_c = TRUE)`
+- to fetch all values of a column in nested lists, use `lapply(x, function(y) { return(y$variable) })
 
 ## 9. Subsetting and Filtering
 
+### 9.1 Basic Properties
+- if indexing by one dimension and multiple exist, to fetch across all other dimensions, indicate a comma placeholder, such as `x[1, ]` or `x[, 1]`
+
+### 9.2 Basic Operations
+- single brackets `x[]` extract one or more elements
+- double brackets `x[[]]` extracts a single element
+- element symbol `x$variable` extracts a single named element
+- extract more than one row or column by indexing with a vector, such as `x[c(1, 2), ]`
+- including the same index multiple times duplicates it, such as `x[c(1, 2, 1), ]`
+- sort an object by a column using `x[order(x$variable), ]`
+
+### 9.3 Filtering
+- filter by indexing with a logical statement (boolean vector), such as `x[x$size < 5, ]`
+- match substrings and return a vector of indices using `grep("substring", x$variable)`
+- subset for rows who's variable matches a substring using `x[grep("substring", x$variable), ]`
+
 ## 10. Control Structures
+- **control structures:** conditional structures (if-else, while, etc.)
 
 ## 11. Functions
 
