@@ -4,7 +4,7 @@ Prepare for the BCB420H1 Quiz 1 by working through the second module of the prov
 
 # Duration
 
-**Estimate:** 2.0 h; **Actual:** 2.5 h; **Date Start:** 2026-01-12; **Date End:** 2026-01-12
+**Estimate:** 2.0 h; **Actual:** 3.5 h; **Date Start:** 2026-01-12; **Date End:** 2026-01-13
 
 # Notes
 
