@@ -62,8 +62,8 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - perform integer division with `%/%`
 
 ### 5.3 Basic Functions
-- generate a sequence using `seq(from = x, to = y, by = z)`
-- sample _x_ items from a list or range _y_ using `sample(y, x)`
+- generate a sequence using `seq(from = x, to = y, by = z)` or `seq(from = x, to = y, length.out = z)`
+- sample _x_ items from a list or range _y_ using `sample(y, x)` (generate random items) 
 - fetch the first _n_ elements from a vector or list _y_ using `head(y, x)`
 - fetch the last _x_ elements from a vector or list _y_ using `tail(y, x)`
 - report basic statistics of a vector using `summary(x)`
@@ -129,14 +129,61 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - subset for rows who's variable matches a substring using `x[grep("substring", x$variable), ]`
 
 ## 10. Control Structures
+
+### 10.1 Basic Properties
 - **control structures:** conditional structures (if-else, while, etc.)
+- assert for any logical statement (all, any, exists, is.___, etc.)
+
+### 10.2 Basic Operations
+- always use `||` and `&&` for `AND` and `OR` in control structures
+- assertion with single symbols is vectorized and applied to each element individually
+- conditionally assign a value to `x` or `y` using `ifelse(logical_statement, x, y)`
+- conditional assignment is vectorized, will apply per element in the logical statement, `ifelse(x > 0, TRUE, FALSE)`
+- always use `seq_along()` to sequence over a vector's indices, never range (`:`); edge-case when sequencing over length zero
+
+### 10.3 Execution time
+- optimize efficiency by pre-allocating result object sizes or vectorizing when possible
+- pre-allocate whole structures with empty values then assign them in a list, rather than growing them dynamically
 
 ## 11. Functions
+- **S3 Methods:** generic function name applicable to different data types (mean, summary, print, ...)
+- **Primatives:** a function compiled in the C programming language for efficiency
+- function parameters are copies and do not risk mutating the original object
 
 ## 12. Plots
 
+### 12.1 Basic Plots
+- `plot(x, y)`: standard scatterplot, hand in vector representing `x` and `y` coordinates of the datapoints
+- `hist(x, breaks = y)`: standard histogram, hand in vector and compare distribution of continuous data
+- `barplot(x)`: standard boxplot, hand in vector and compare distribution across categories
+- `boxplot(x)`: standard boxplot, hand in vector and visualize mean and IQR distribution per sample
+
+### 12.2 Basic Properties
+- set fixed plot dimension limits with `xlim = c(x, y)` and `ylim = c(x, y)`
+- set axis labels using `xlab = "title"` and `ylab = "title"`
+- set plot title using `main = "title"`
+- add grid-lines by calling `grid()` after the call to `plot()`
+- use `par()` to set plot window parameters such as the background and foreground colour
+
+### 12.3 Colours
+- refer to colours with 0-9 for primaries, by their name ("red", "green", "blue", ...), or by hex-triplet
+- control colour transparency of data points with the `alpha` parameter
+- R has built-in colour palettes such as `rainbow(n)`
+
 ## 13. Coding Style
+- define global variables at the beginning of the code, in all capitals
+- avoid importing full packages with `library(package_name)`, but use `package_name::function()`
+- maintain granularity such that all objects that affect each other should be viewable on the same screen
+- include headers in script files that state purpose, author, date, and version information
+- include function doc-strings that describe purpose, parameters, and return values
+- separate operators and arguments (including `!` for negation before a term)
+- when asserting for the value of a boolean, explicitly assert for `x == TRUE` rather than implicitly with `x`
+- always explicitly have the `else` case, even if its just `;` or `NULL`
+- if a function is returning nothing, include `return(invisible(NULL))`
+- always end code with an `# [END]` comment
 
 # Conclusions
+- adhere strictly to the coding style and efficiency guidelines for R
 
 # References
+- https://bcb420-2026.github.io/R_basics/
