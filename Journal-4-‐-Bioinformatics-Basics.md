@@ -1,0 +1,27 @@
+# Objective
+
+Prepare for the BCB420H1 Quiz 1 by working through the third module of the provide preparatory material: [Bioinformatics Basics](https://bcb420-2026.github.io/Bioinfo_Basics/).
+
+# Duration
+
+**Estimate:** 2.0h; **Actual:** 2.0h; **Date Start:2026-01-13; **Date End:** 2026-01-14
+
+# Notes
+
+The following sections are organized to follow the existing subsections in the course wiki. The notes taken are not comprehensive and reflects what the author deems is most important and relevant for their existing working knowledge of each section topic.
+
+## 1. Abstractions
+- abstracting biology means to create concepts which map to biological entities that can be represented in a computer
+- define fundamental and essential components upon which formulas and algorithms can be assigned to their representations
+- minimally, we must define the ontology: a set of terms from a controlled vocabulary and a set of relationships between them
+    - numerically controlled vocabulary uses numbers, synonym constrained vocabulary uses string representations
+- in other words, define a representation of the biological entity upon which we can define a theoretical domain
+
+## 2. Storing Data
+- spreadsheets/excel should never be used for statistics: complex queries need programming, poor scaling
+- natively save data objects in R using `save()` and `load()` or connect to an SQL database
+-  
+
+## 3. Databases
+
+## 4. NCBI Data Services
