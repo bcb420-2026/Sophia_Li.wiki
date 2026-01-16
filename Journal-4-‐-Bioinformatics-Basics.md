@@ -31,3 +31,10 @@ The following sections are organized to follow the existing subsections in the c
     - use wild cards (*) to represent any character and allow the search to match it to anything
     - use filters to restrict to specific fields
 - protein identifiers: RefSeq ID and UniProt ID
+
+# Conclusions
+- a lot of the material covered in this section is more practically referenced during research work
+- NCBI will likely be our main data source
+
+# References
+- https://bcb420-2026.github.io/Bioinfo_Basics/
