@@ -20,8 +20,14 @@ The following sections are organized to follow the existing subsections in the c
 ## 2. Storing Data
 - spreadsheets/excel should never be used for statistics: complex queries need programming, poor scaling
 - natively save data objects in R using `save()` and `load()` or connect to an SQL database
--  
 
 ## 3. Databases
+- database systems encompass components to store, update, and retrieve information
 
 ## 4. NCBI Data Services
+- the National Center for Biotechnology Information (NCBI) database is the largest provider for genomics and molecular biology
+- **Entrez system:** search interface composed of `BioProject`, `BioSample`, `Gene`, `Geo Datasets`, `Protein`, etc.
+    - use boolean operators (AND, OR, NOT) to generate precise queries
+    - use wild cards (*) to represent any character and allow the search to match it to anything
+    - use filters to restrict to specific fields
+- protein identifiers: RefSeq ID and UniProt ID
