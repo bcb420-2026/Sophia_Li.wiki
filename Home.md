@@ -29,7 +29,7 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 3. [R Basics](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-3-%E2%80%90-R-Basics)
 
-4. _Bioinformatics Basics_
+4. [Bioinformatics Basics](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-4-%E2%80%90-Bioinformatics-Basics)
 
 5. [Plagiarism](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-5-%E2%80%90-Plagiarism)
 
