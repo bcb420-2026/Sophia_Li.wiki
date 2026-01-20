@@ -47,6 +47,7 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - to find all functions who's name contain the string, use `apropos('name_snippet')`
 - add `^` to the start of the string and/or `$` to the end of the string to enforce its location at the beginning or end
 - fetch for help using an operation with `?"operation"`
+- negate inclusion with `^` within the string, such as `[^0-9]`, rather than `^[0-9]` which enforces location
 
 ## 5. Basic R Syntax
 
