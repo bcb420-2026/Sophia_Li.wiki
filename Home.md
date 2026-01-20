@@ -39,4 +39,4 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 ## Lecture Material
 
-1. [Expression Data]
+1. [Expression Data](https://github.com/bcb420-2026/Sophia_Li/wiki/Lecture-1-%E2%80%90-Expression-Data)
