@@ -59,6 +59,8 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - vectors with named attributes can be directly subset using them, such as `x["Mean"]` which fetches the scalar value
 - manually adding a value to a vector or a list will automatically fill intermediary indices with `NA`
 - chaining logical evaluations must be nested, such as `(a < b) & (b < c)` to evaluate `a < b < c`
+- cast a variable to a character vector using `x$var <- as.character(x$var)`
+- evaluate element-wise equality with `==` and equality of the full object with `identical()`
 
 ### 5.2 Basic Operations
 - perform the modulo operation with `%%`
