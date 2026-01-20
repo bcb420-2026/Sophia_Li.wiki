@@ -46,6 +46,7 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - if you don't remember the exact name of the function, try `??approximate_name`
 - to find all functions who's name contain the string, use `apropos('name_snippet')`
 - add `^` to the start of the string and/or `$` to the end of the string to enforce its location at the beginning or end
+    - enforce location at the end with `[0-9]$`
 - fetch for help using an operation with `?"operation"`
 - negate inclusion with `^` within the string, such as `[^0-9]`, rather than `^[0-9]` which enforces location
 
@@ -57,10 +58,17 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - filter a vector using a logical statement such as `x[x > y]`
 - vectors with named attributes can be directly subset using them, such as `x["Mean"]` which fetches the scalar value
 - manually adding a value to a vector or a list will automatically fill intermediary indices with `NA`
+- chaining logical evaluations must be nested, such as `(a < b) & (b < c)` to evaluate `a < b < c`
 
 ### 5.2 Basic Operations
 - perform the modulo operation with `%%`
 - perform integer division with `%/%`
+- return indices upon which a conditional evaluates true using `which()`
+    - return indices of a dataframe as `which(is.na(x$var1) | is.na(x$var2))`
+    - if extracting the index of the largest value, use `which.max()`
+- aggregate across a variable using `aggregate(variable1 ~ variable2, data = x, FUN = mean)
+    - group variable1 by variable2 by its mean
+- assert existence with `%in%`
 
 ### 5.3 Basic Functions
 - generate a sequence using `seq(from = x, to = y, by = z)` or `seq(from = x, to = y, length.out = z)`
@@ -70,6 +78,10 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - report basic statistics of a vector using `summary(x)`
 - fetch or set the dimensions of an object using `dim(x)`, `nrow(x)`, or `ncol(x)`
 - print a string concatenated with a variable using `paste("text", x)`
+- perform multiple assignments of the same variable using `x <- y <- 10`
+- count the number of characters in a string with `nchar("string")`
+- count the length of a vector or list using `length(x)`
+- compute quantiles with `quantile(x, probs = desired_quantile)`
 
 ## 6. Scalars and Vectors
 
@@ -79,11 +91,13 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - **Matrix:** vectors with one or more defined dimensions, all must be the same data type
     - create by defining the dimensions (rows x columns) using `dim(x) <- c(y, z)` 
     - or by binding vectors together using `cbind(x, y)` or `rbind(x, y)`
+    - or `matrix(x, nrow = y, ncol = z)`
 - **DataFrame:** matrix that allows columns to have different data types
 - **List:** collection of items without data type restriction
 
 ### 6.2 Data Properties
 - type represents the broader identity (numeric) whereas class represents the narrower identity (integer)
+    - check data type with `class(x)`
 - initializing a vector with different data types will coerce them to the lowest common type (most likely integer or character)
 
 ### 6.3 Vectorized Operations
@@ -135,6 +149,8 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 ### 10.1 Basic Properties
 - **control structures:** conditional structures (if-else, while, etc.)
 - assert for any logical statement (all, any, exists, is.___, etc.)
+- exit out of a control structure with `break`
+- skip an iteration of a control structure with `next`
 
 ### 10.2 Basic Operations
 - always use `||` and `&&` for `AND` and `OR` in control structures
@@ -151,6 +167,7 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - **S3 Methods:** generic function name applicable to different data types (mean, summary, print, ...)
 - **Primatives:** a function compiled in the C programming language for efficiency
 - function parameters are copies and do not risk mutating the original object
+- define functions as `my_function <- function() { ... }
 
 ## 12. Plots
 
