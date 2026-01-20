@@ -205,6 +205,7 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 
 # Conclusions
 - adhere strictly to the coding style and efficiency guidelines for R
+- there are some niche behaviours with built-in functions I will need to review
 
 # References
 - https://bcb420-2026.github.io/R_basics/
