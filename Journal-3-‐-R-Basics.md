@@ -69,6 +69,7 @@ if (!requireNamespace("package_name", quietly = TRUE)) {
 - fetch the last _x_ elements from a vector or list _y_ using `tail(y, x)`
 - report basic statistics of a vector using `summary(x)`
 - fetch or set the dimensions of an object using `dim(x)`, `nrow(x)`, or `ncol(x)`
+- print a string concatenated with a variable using `paste("text", x)`
 
 ## 6. Scalars and Vectors
 
