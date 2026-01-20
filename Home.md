@@ -1,6 +1,6 @@
 ## Overview
 
-This GitHub repository wiki functions as a centralized resource for journal entries and homework submissions to the course BCB420H1 - Computational Systems Biology at the University of Toronto. The `Journal Entries` and `Homework Assignments` subsections will be actively updated throughout the spring semester to iteratively track progress.
+This GitHub repository wiki functions as a centralized resource for journal entries, homework submissions, and lecture notes to the course BCB420H1 - Computational Systems Biology at the University of Toronto. The `Journal Entries`, `Homework Assignments`, and `Lecture Material` subsections will be actively updated throughout the spring semester to iteratively track progress.
 
 ## Student Information
 
@@ -36,3 +36,7 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 ## Homework Assignments
 
 1. [Docker](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-%E2%80%90-Docker-Set%E2%80%90up)
+
+## Lecture Material
+
+1. [Expression Data]
