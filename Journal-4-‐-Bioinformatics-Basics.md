@@ -16,6 +16,7 @@ The following sections are organized to follow the existing subsections in the c
 - minimally, we must define the ontology: a set of terms from a controlled vocabulary and a set of relationships between them
     - numerically controlled vocabulary uses numbers, synonym constrained vocabulary uses string representations
 - in other words, define a representation of the biological entity upon which we can define a theoretical domain
+- for example: a directed graph as an abstraction for protein-protein interactions
 
 ## 2. Storing Data
 - spreadsheets/excel should never be used for statistics: complex queries need programming, poor scaling
