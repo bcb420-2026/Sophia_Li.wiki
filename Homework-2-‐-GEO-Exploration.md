@@ -1,16 +1,20 @@
 # Objective
 
+Work through the GEO Exploration homework assignment bookdown.
+
 # Duration
 
 # Procedure
+- navigated to my local working directory working directory before referencing the exercise branch
+- added the exercise repository as a subdirectory in the current working directory
 
-## 1. xxx
+```
+cd /Users/sophiali/Desktop/BCB420/Sophia_Li
+git remote add external https://github.com/bcb420-2026/Exercise_Finding_Expression_data.git
+git subtree add --prefix=in_class_exercises/using_geometadb external main --squash
+```
 
-### 1.1 xxx
-
-## 2. xxx
-
-### 2.1 xxx
+- refer to the following link for the worked example as a bookdown: 
 
 # Results
 
