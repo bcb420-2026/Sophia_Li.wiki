@@ -4,7 +4,7 @@ This page defines a quick-start resource for initializing the working environmen
 
 # Environment Initialization
 
-## 1. Run Container
+## 1. Create Container
 
 **Username:** rstudio <br>
 **Password Hint:** _Star Wars_
@@ -17,7 +17,13 @@ docker run --name bcb420-env \
    risserlin/bcb420-base-image:winter2026-arm64
 ```
 
-## 2. Local Host
+## 2. Run Container
+
+```
+docker start bcb420-env
+```
+
+## 3. Local Host
 
 ```
 http://localhost:8787/
