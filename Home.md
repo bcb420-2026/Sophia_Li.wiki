@@ -37,6 +37,8 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 1. [Docker](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-%E2%80%90-Docker-Set%E2%80%90up)
 
+2. [GEO Exploration]()
+
 ## Lecture Material
 
 1. [Expression Data](https://github.com/bcb420-2026/Sophia_Li/wiki/Lecture-1-%E2%80%90-Expression-Data)
