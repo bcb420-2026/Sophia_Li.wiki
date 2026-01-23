@@ -79,9 +79,10 @@ sql <- paste(
 - verified metadata on the browser version of GEO 
 
 #### 2.5.1 Dataset 1 - GSE201427
-- **Description:** 
+- **Description:** Effect of siRNA targeting SF3B1 on Panc1 cells
 - **Technology:** high-throughput sequencing
 - **Platform:** Illumina HiSeq 4000
+- **Data Type:** RNA-seq
 - **Model:** Homo sapiens
 - **Samples:** 8 samples; 5 control; 3 disease
 
@@ -91,36 +92,71 @@ sql <- paste("SELECT * FROM gse WHERE gse.gse = 'GSE201427'")
 ```
 
 #### 2.5.2 Dataset 2 - GSE166530
-- **Description:** 
+- **Description:** Differential expression analysis in COVID-19
 - **Technology:** high-throughput sequencing
 - **Platform:** Illumina NovaSeq 6000
+- **Data Type:** RNA-seq
 - **Model:** Homo sapiens
 - **Samples:** 41 samples; 5 control; 36 disease
 
-#### 2.5.3 Dataset 3 - GSE201427
-- **Description:** 
-- **Technology:** 
-- **Platform:** 
-- **Model:** 
-- **Samples:**
+```{r}
+sql <- paste("SELECT * FROM gse WHERE gse.gse = 'GSE166530'")
+(rs <- dbGetQuery(con, sql))
+```
 
-#### 2.5.4 Dataset 4 - GSE201427
-- **Description:** 
-- **Technology:** 
-- **Platform:** 
-- **Model:** 
-- **Samples:**
+#### 2.5.3 Dataset 3 - GSE162183
+- **Description:** Transcriptional landscape of human psoriasis whole skin
+- **Technology:** high-throughput sequencing
+- **Platform:** Illumina NovaSeq 6000
+- **Data Type:** scRNA-seq
+- **Model:** Homo sapiens
+- **Samples:** 6 samples; 3 control; 3 disease
 
-#### 2.5.5 Dataset 5 - GSE201427
-- **Technology:** 
-- **Platform:** 
-- **Model:** 
-- **Samples:**
+```{r}
+sql <- paste("SELECT * FROM gse WHERE gse.gse = 'GSE162183'")
+(rs <- dbGetQuery(con, sql))
+```
+
+#### 2.5.4 Dataset 4 - GSE186458
+- **Description:** Human methylome atlas
+- **Technology:** high-throughput sequencing
+- **Platform:** Illumina NovaSeq 6000
+- **Data Type:** DNA methylation
+- **Model:** Homo sapiens
+- **Samples:** 305 samples (all healthy)
+
+```{r}
+sql <- paste("SELECT * FROM gse WHERE gse.gse = 'GSE186458'")
+(rs <- dbGetQuery(con, sql))
+```
+
+#### 2.5.5 Dataset 5 - GSE264108
+- information regarding this project was not available in the SQL file provided by `GEOmetadb`
+- not available because dataset posted within one year, package data not updated yet
+- manually searched for the GSE on the web-browser, which returned the following recorded information
+- **Description:** Immune profile of triple-negative breast cancer
+- **Technology:** high-throughput sequencing
+- **Platform:** Illumina HiSeq 2500
+- **Data Type:** bulk RNA-seq
+- **Model:** Homo sapiens
+- **Samples:** 14 samples; 7 healthy; 7 disease
+
+```{r}
+sql <- paste("SELECT * FROM gse WHERE gse.gse = 'GSE264108'")
+(rs <- dbGetQuery(con, sql))
+```
 
 # Results
+- successfully worked through the bookdown and homework exercises
+- explored the `GEOmetadadb` package and the web-browser equivalent
 
 # Conclusions
+- I feel quite familiar with using the GEO database on NCBI (web-browser), but less so with the package
+- the SQL database provided is somewhat outdated
 
 # Outlook
+- I need to brush up on my SQL prior to the assignments to properly fetch data programmically
 
 # References
+- https://q.utoronto.ca/courses/415975/assignments/1696825?module_item_id=7538410
+- https://www.ncbi.nlm.nih.gov/geo/
