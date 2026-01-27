@@ -33,6 +33,18 @@ Select, clean, and score an RNA-seq dataset from the Gene Expression Omnibus (GE
 - manuscript under review; I contributed computational workflow for validating four ROIs in TMA-IMC against WS-IMC ground truth, didn't get into the expression analysis performed in the paper, thus I want to explore this
 - wasn't able to find the exact dataset, but found similar; narrowed search to these datasets
 
+- results of refined search were unfruitful, pivoted to breast cancer with the following advanced query; 2670 results
+
+```
+((("human"[Organism]) AND "expression profiling by high throughput sequencing"[DataSet Type]) AND ("2016/01/01"[Publication Date] : "3000"[Publication Date])) AND breast cancer[Description] 
+```
+
+- results of refined search were unfruitful, pivoted to finding a cancer atlas with the following advanced query; 680 results
+
+```
+((("human"[Organism]) AND "expression profiling by high throughput sequencing"[DataSet Type]) AND ("2016/01/01"[Publication Date] : "3000"[Publication Date])) AND atlas[Description] AND healthy[Description]
+```
+
 ### 1.3 Refined Search
 - considered "In-situ multi-modal characterization of pancreatic cancer reveals tumor cell identity as a defining factor of the surrounding microenvironment. [RNA-Seq]" (GSE310388)
     - mentions 340K spatial low-bulk, 530K spatial single-cell transcriptomes, and human & mouse data
@@ -40,7 +52,17 @@ Select, clean, and score an RNA-seq dataset from the Gene Expression Omnibus (GE
     - SubSeries in a SuperSeries: provides spatial transcriptomics, Nanostring CosMx, and RNA-seq
     - three replicates per cell line, per type, for each day from 1 to 14
     - perhaps consider a more simple dataset that isn't time-series
-- considered "Differential Gene Expression Profiles of Pancreatic Ductal Adenocarcinomas among African Americans and Caucasian American Patients"
+- considered "Differential Gene Expression Profiles of Pancreatic Ductal Adenocarcinomas among African Americans and Caucasian American Patients" (GSE293744)
+    - study aimed to characterize distinct profiles in AA versus WA in PDAC; whole transcriptomic analysis 
+    - has both racial groups and disease/control in each
+    - well-characterized, has associated paper and full annotations
+    - good coverage (Illumina NextSeq 500), sufficient replicates
+    - disease versus control replicates may be insufficient
+- considered "Genomic characterization of Chinese clear cell renal cell carcinoma" (GSE126964)
+    - study has matched tumour versus normal
+    - more replicates than the last, bulk RNA-seq, recent, good coverage
+
+- moving forward with the final choice (GSE126964) for clarity and sufficient replicates
 
 ### 1.2 Downloading
 - must download computationally using the `GEOquery` Bioconductor package, not manually downloaded over browser
