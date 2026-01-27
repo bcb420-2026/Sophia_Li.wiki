@@ -4,7 +4,7 @@ Select, clean, and score an RNA-seq dataset from the Gene Expression Omnibus (GE
 
 # Duration
 
-**Estimate:** 1.5 h; **Actual:** 2.0 h; **Date Start:** 2026-01-27; **Date End:** 2026-01-28
+**Estimate:** 1.5 h; **Actual:** 2.0 h; **Date Start:** 2026-01-27; **Date End:** 2026-01-27
 
 # Notes
 
@@ -64,28 +64,9 @@ Select, clean, and score an RNA-seq dataset from the Gene Expression Omnibus (GE
 
 - moving forward with the final choice (GSE126964) for clarity and sufficient replicates
 
-### 1.2 Downloading
-- must download computationally using the `GEOquery` Bioconductor package, not manually downloaded over browser
-
-## 2. Dataset Cleaning
-- how to handle non-unique expression values for specific genes, where there any?
-- genes that couldn't be mapped to current HUGO symbols
-- outliers? how were they handled in original paper? how many removed?
-- how to handle replicates?
-- final coverage?
-
-### 2.1 Overview Statistics
-- compute statistical overview to assess data quality for control and test conditions of the dataset
-
-### 2.1 xxx
-
-## 3. Dataset Scoring
-
-# Results
-
 # Conclusions
+- decided on a ccRCC dataset for the coming three assignments
 
-# Outlook
 
 # References
 - https://www.ncbi.nlm.nih.gov/geo/
