@@ -60,7 +60,9 @@ Select, clean, and score an RNA-seq dataset from the Gene Expression Omnibus (GE
     - disease versus control replicates may be insufficient
 - considered "Genomic characterization of Chinese clear cell renal cell carcinoma" (GSE126964)
     - study has matched tumour versus normal
-    - more replicates than the last, bulk RNA-seq, recent, good coverage
+    - more replicates than the last, bulk RNA-seq, recent (ish)
+    - platform is a bit dated, enough coverage?
+    - recent enough? maybe aim for within five years?
 
 - moving forward with the final choice (GSE126964) for clarity and sufficient replicates
 
