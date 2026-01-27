@@ -8,17 +8,15 @@ Select, clean, and score an RNA-seq dataset from the Gene Expression Omnibus (GE
 
 # Notes
 
-## 1. Dataset Selection
-
-### 1.1 Ideal Criteria
+## 1. Ideal Criteria
 - required to choose a dataset from the GEO database using human cells/tissue within the last ten years
 - expression response to experimental conditions must reflect a biological property (e.g. physiological response)
 - ensure high gene coverage, presence of biological replicates, and performed on mature experimental platforms
 
-### 1.2 Initial Search
+## 2. Initial Search
 - navigated to the GEO database web-based application through browser; accessed `Search for Studies` at GEO DataSets`
-- performed initial search and used side-bar for filtering; encountered mandatory registration, registered under school email
-- performed advanced search using the following query; didn't know how to restrict to minimum number of samples or number of conditions
+- performed initial search and used side-bar for filtering; encountered mandatory registration, used school email
+- performed advanced search using the following query to restrict for platform, date, and organism
 
 ```
 (("human"[Organism]) AND "expression profiling by high throughput sequencing"[DataSet Type]) AND ("2016/01/01"[Publication Date] : "3000"[Publication Date])
@@ -45,7 +43,7 @@ Select, clean, and score an RNA-seq dataset from the Gene Expression Omnibus (GE
 ((("human"[Organism]) AND "expression profiling by high throughput sequencing"[DataSet Type]) AND ("2016/01/01"[Publication Date] : "3000"[Publication Date])) AND atlas[Description] AND healthy[Description]
 ```
 
-### 1.3 Refined Search
+## 3. Refined Search
 - considered "In-situ multi-modal characterization of pancreatic cancer reveals tumor cell identity as a defining factor of the surrounding microenvironment. [RNA-Seq]" (GSE310388)
     - mentions 340K spatial low-bulk, 530K spatial single-cell transcriptomes, and human & mouse data
     - overall design is RNA-seq characterization of five cell lines in normoxia versus hypoxia over 14 days
