@@ -42,8 +42,5 @@ Work through the lecture material provided in lecture slides from [Week 3 (Janua
 - This course will focus on bulk RNA-seq as the most widely available and supported type of expression data
 - This is vastly dominated by the Illumina platform
 
-# Outlook
-- I have significant experience working with expression data and differential analysis with Illumina data
-
 # References
 - q.utoronto.ca/courses/415975/modules/items/7538310
