@@ -4,7 +4,13 @@ This page defines a quick-start resource for initializing the working environmen
 
 # Environment Initialization
 
-## 1. Create Container
+## 1. Run Container
+
+```
+docker start bcb420-env
+```
+
+## 2. Create Container
 
 **Username:** rstudio <br>
 **Password Hint:** _Star Wars_
@@ -17,15 +23,18 @@ docker run --name bcb420-env \
    risserlin/bcb420-base-image:winter2026-arm64
 ```
 
-## 2. Run Container
-
-```
-docker start bcb420-env
-```
-
 ## 3. Local Host
 
 ```
 http://localhost:8787/
+```
+
+## 4. Pulling Class Exercise
+
+```
+git remote remove external
+git remote add external <https::link>
+git subtree add --prefix=in_class_exercises/<exercise_name> external main --squash
+
 ```
  
