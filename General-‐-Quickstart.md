@@ -35,6 +35,5 @@ http://localhost:8787/
 git remote remove external
 git remote add external <https::link>
 git subtree add --prefix=in_class_exercises/<exercise_name> external main --squash
-
 ```
  
