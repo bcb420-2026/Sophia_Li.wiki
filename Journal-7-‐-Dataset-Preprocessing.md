@@ -93,12 +93,71 @@ link-citations: true
 - dominance of Caucasians in large-scale initiatives can bias datasets and the studies that use them
 - my research centralizes on translational biomedicine and machine learning applications; I'm interested in exploring datasets that explicitly address these racial disparities and how our findings may differ so that I can apply heuristics to my own work
 
-
 ## 3. Dataset Retrieval
 
-### 3.1 Downloading
+### 3.1 Environment Initialization
+- started a Docker instance using the course's image using the following command
 
-### 3.2 Table Parsing
+```
+docker start bcb420-env
+```
+
+- created an RMarkdown notebook and `.bib` file for assignment 1, titled `A1_SophiaLi.Rmd` and `A1_SophiaLi_references.bib`
+- included the Markdown preamble for the table of contents as described in the previous section
+- set up the initial default heads I believe I will use; referred to the headers provided in the assignment handout
+
+### 3.2 Metadata Inspection
+- first queried for the experiment metadata using the `GEOquery` package as shown in class
+- after manually inspecting the object's attribute, I first tried to access the summary directly, which resulted in an error
+
+```r
+library(GEOquery)
+
+gse <- "GSE126964"
+metadata <- getGEO(gse, GSEMatrix = FALSE)
+metadata$summary
+```
+
+- I tried to to access the summary through the object's header, which succeeded
+
+```r
+metadata@header$summary
+```
+
+- next, I inspected the supplementary files available; I want to look for raw RNA-seq counts
+- only one file is available, `GSE126964_Expr_RSEM.txt.gz`; cross-referencing against the GEO database through a web-browser, I confirm that only one supplementary file is provided by the experiment
+
+```r
+supplementary_files <- getGEOSuppFiles(gse, fetch_files = FALSE)
+```
+
+- looking through the online metadata, I can't confirm if this data is the raw or normalized counts
+
+#### 3.2.1 Original Study
+- I referenced the original paper that published the dataset, referring to the data availability section
+- this also did not specify if the data deposited is raw or preprocessed
+- the section linked a GitHub repository providing the R scripts used to perform the transcriptomic data analysis done in the study
+- inspecting this repository, the `expression.R` script loads in a file called `RNAseq_expr_RSEM.csv`, consolidates it with metadata from `Sample_info-2017012014.txt`, then saves it as a table called `RNASeq_expr_RSEM_CccRCC.txt`
+- I assume this is the data deposited in GEO, as they both have the `.txt` extension
+- further inspection of the R script shows batch correction being performed after merging the dataset with TCGA-KIRC
+- I didn't find any mention of preprocessing or normalization, this may suggest that it was already done
+- I returned back to the main paper and inspected the Methods section; mentions raw RNA-seq reads passing the FastQC tool
+- gene expression data preprocessing section mentions that the MMSEQ software was used to estimate expression, and raw gene counts were normalized by the RSEM software
+- I concluded that determining the state of the data was inconclusive as the code is incomplete
+
+#### 3.2.2 Derivative Study
+- next, I referenced the second study that used this dataset to see if any information is provided
+- the Materials and Methods section refers to "quality-controlled raw RNA-seq reads", but largely discusses filtering steps for gene mutation analysis
+- no mention of RNA-seq count preprocessing is mentioned in detail
+
+#### 3.2.3 Sample Inspection
+- next, I referred to an arbitrary sample in the dataset on the GEO browser application
+- the data processing field states that raw gene counts were normalized by the RSEM software; the supplementary file is the RSEM normalized FPKM values...crap
+
+### 3.3 Downloading
+
+
+### 3.4 Table Parsing
 
 ## 4. Data Cleaning
 
