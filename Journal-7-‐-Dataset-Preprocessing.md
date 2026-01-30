@@ -78,6 +78,10 @@ link-citations: true
 ## 2. Dataset Introduction
 
 ### 2.1 Basic Information
+- bulk RNA-seq dataset of Lin-CD34+ hematopoietic stem and progenitor cells derived from bone marrow of healthy donors and untreated aplastic anemia (AA) patients
+- samples bone marrow aspirates from patients with untreated AA versus mononuclear cells from healthy patients
+    - 9 samples; 6 disease adn
+
 - bulk RNA-sequencing dataset profiling clear cell renal cell carcinoma (ccRCC) in a Chinese patient cohort
 - samples primary ccRCC tumour tissues with a smaller set of matched adjacent normal kidney tissues
     - 66 samples; 55 tumour tissues and 11 matched normal tissues
