@@ -157,6 +157,8 @@ supplementary_files <- getGEOSuppFiles(gse, fetch_files = FALSE)
     - lower than I'd like, but for time-sake, I will continue to investigate this project
 - inspecting a sample from this dataset, the data processing field details that the supplementary file includes count values
 - explicitly says "Gene quantification was using HTSeq (version 0.9.1)"; confidently conclude that these are raw read counts
+- associated with one publication, data availability states that the RNA-seq data is deposited in GEO; doesn't mention preprocessing
+- referred to methods: low quality reads were trimmed and clean data was aligned against the human genome using STAR
 
 # Conclusions
 - decided on a ccRCC dataset for the coming three assignments [X]
