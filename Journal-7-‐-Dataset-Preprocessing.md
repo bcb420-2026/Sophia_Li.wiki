@@ -6,6 +6,7 @@
 
 # Development Log
 - [3:00 PM - 5:30 PM, 2026-01-28]: initialized journal entry structure and filled out until section 2.2
+- [7:30 PM -- ..., 2026-01-29]: ...
 
 # Notes
 - structured the following sections to align as closely as possible to the headers and subheaders of the assignment
