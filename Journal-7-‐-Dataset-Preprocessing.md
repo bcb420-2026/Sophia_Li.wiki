@@ -7,6 +7,7 @@
 # Development Log
 - [3:00 PM - 5:30 PM, 2026-01-28]: initialized journal entry structure and filled out until section 2.2
 - [7:30 PM -- 9:30 PM, 2026-01-29]: changed datasets, downloaded the data
+- [2:30 PM -- 
 
 # Notes
 - structured the following sections to align as closely as possible to the headers and subheaders of the assignment
@@ -143,18 +144,64 @@ if (! file.exists(file_path)) {
 
 - loaded the counts data as a table and inspected, data was loaded successfully
 - confirmed the three controls and six disease; genes seem to already be mapped to gene symbols
+- sample type is indicated by `P` or `Ctrl`; 20234 genes, no metadata provided in the table itself
+- parsed the table: set Ensembl IDs as rownames, dropped gene symbols cause I'll do it manually later
 
 ```r
+# Read the data as a data.frame
 data <- read.table(file_path, header = TRUE, check.names = TRUE)
-```
 
-### 3.4 Table Parsing
+# Extract the counts and set the Ensembl gene IDs as the rownames
+counts <- data[, -(1:2)]
+rownames(counts) <- data[, 1]
+```
 
 ## 4. Data Cleaning
 
 ### 4.1 Quality Assessment
 
-### 4.2 Removing Low Read Counts
+- investigate low-expression genes by computing statistics for each gene
+- all samples had their first quantile be 0 but mean values are high
+
+```r
+data.frame(do.call(cbind, lapply(data[, 3:11], summary)))
+```
+
+### 4.2 Removing Lowly Expressed Genes
+- study did not indicate that they removed genes with low read counts; focused largely on single-cell and included bulk RNA as supplementary, but provided little description of analysis; provided code in a repository, but none were for bulk RNA
+- however, in our quality control analysis, we identified genes that were lowly or not expressed, thus we will proceed with removing them
+- genes with very low counts across all libraries provide little evidence for differential expression
+- we have biological replicates for the control (3) and treatment group (6), so we'll favour filtering on a minimum counts per million threshold present in at least three samples (smallest sample size for the groups)
+
+- a rule of thumb is to select a CPM threshold corresponding to a count of 10-15 for the library sizes of the dataset, lets verify this
+
+```r
+# Plot CPM versus Counts, adding a vertical line at 0.5 CPM
+plot(cpm[, 1], counts[, 1], ylim = c(0, 50), xlim = c(0, 3))
+abline(h = 10, col = "blue", lty = 2)
+abline(v = 1.695, col = "red", lty = 2)
+```
+- we see that a count of 10 corresponds to a CPM of ~1.7, thus we will use this as the threshold for removal
+
+```{r}
+# Obtain CPM and compute a summary of how many genes pass the threshold
+cpm <- edgeR::cpm(counts)
+mask <- cpm > 1.7
+table(rowSums(mask))
+```
+
+- the dataset shows that there are 7386 genes with all samples having greater than 1.7 CPM, whereas 3911 + 2779 + 1273 miss the threshold of at least 3 samples
+- next, we filter for genes with at least three TRUEs in each row
+
+```{r}
+# Identify passing genes and subset to keep only highly expressed genes
+keep <- rowSums(mask) >= 3
+counts.keep <- counts[keep, ]
+
+# Inspect the resulting data
+dim(counts.keep)
+```
+- after filtering, 12271 genes remain out of 20234
 
 ### 4.2 Identifier Mapping
 
