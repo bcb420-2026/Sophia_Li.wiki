@@ -9,6 +9,7 @@
 - [7:30 PM -- 9:30 PM, 2026-01-29]: changed datasets, downloaded the data
 - [2:30 PM -- 5:00 PM, 2026-02-01]: table parsing, removing lowly expressed
 - [12:00 PM -- 3:30 PM, 2026-02-03]: quality assessment, outlier removal
+- [7:00 PM -- , 2026-02-05]: 
 
 # Notes
 - structured the following sections to align as closely as possible to the headers and subheaders of the assignment
