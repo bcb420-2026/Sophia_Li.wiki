@@ -10,6 +10,7 @@
 - [2:30 PM -- 5:00 PM, 2026-02-01]: table parsing, removing lowly expressed
 - [12:00 PM -- 3:30 PM, 2026-02-03]: quality assessment, outlier removal
 - [7:00 PM -- 10:30 PM, 2026-02-05]: revised removing lowly expressed, normalization
+- [1:00 PM -- ..., 2026-02-06]: 
 
 # Notes
 - structured the following sections to align as closely as possible to the headers and subheaders of the assignment
