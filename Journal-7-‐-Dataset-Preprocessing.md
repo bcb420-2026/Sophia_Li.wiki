@@ -432,6 +432,78 @@ table(rowSums(mask))
 ```
 - hold up...this is flagging a ton of genes, a lot more than normal, switch to different approach?
 
+#### 4.4.1 Second Approach
+
+- thus, we will move forward with removing lowly expressed genes 
+- we have biological replicates for the control (2) and treatment group (6), so we'll favour filtering on a minimum counts per million threshold present in at least two samples (smallest sample size for the groups)
+- a rule of thumb is to select a CPM threshold corresponding to a count of 10-15 for the library sizes of the dataset, lets verify this
+
+```{r}
+# Plot CPM versus Counts, adding a vertical line at 0.5 CPM
+cpm <- edgeR::cpm(raw_counts)
+plot(cpm[, 1], raw_counts[, 1], ylim = c(0, 20), xlim = c(0, 4))
+
+# To properly plot these lines, please run the full code chunk at once
+abline(h = 10, col = "blue", lty = 2)
+abline(v = 1.7, col = "red", lty = 2)
+```
+
+- we see that a count of 10 corresponds to a CPM of 1.7, thus we will use this as the threshold for removal
+
+```{r}
+# Obtain CPM and compute a summary of how many genes pass the threshold
+mask <- cpm > 1.7
+table(rowSums(mask))
+```
+
+- the dataset shows that there are 7651 genes with all samples having greater than 1.7 CPM, whereas 6004 + 1634 = 3062 do not meet the minimum threshold in more than two samples
+- next, we filter for genes with at least two TRUEs in each row
+
+```{r}
+# Identify passing genes and subset to keep only highly expressed genes
+keep <- rowSums(mask) > 2
+aabm_data <- aabm_data[keep, ]
+
+# Compute the percentage of genes kept
+sum(keep) / length(keep)
+```
+
+- after filtering, 11720 genes remain out of 20234, meaning we kept 57.9% of all genes
+- this aligns with our expectations, suggesting our CPM threshold of 1.7, corresponding to 10 counts is reasonable
+- we also confirm that the coverage is sufficient, as we have 12596 genes post-processing
+
+- now, let's perform a final inspection of the data summary post removal
+
+```{r}
+data.frame(do.call(cbind, lapply(aabm_data[3:10], summary)))
+```
+
+- now, we see that the first quantile is non-zero and the mean has increased substantially
+- while the minimim value is still zero, that is because we enforced a sample constraint
+
+- let's perform a final inspection of the counts distribution after filtering
+
+```{r}
+counts_matrix <- as.matrix(aabm_data[3:10])
+
+# Histogram of all counts per gene, combining samples
+all_counts <- as.vector(counts_matrix)
+ggplot2::ggplot(data.frame(count = all_counts + 1), ggplot2::aes(x = count)) +
+    ggplot2::geom_histogram(binwidth = 0.2) +
+    ggplot2::scale_x_log10() +
+    ggplot2::xlab("Raw counts per gene (log scale)") +
+    ggplot2::ylab("Number of genes") +
+    ggplot2::theme_minimal() +
+    ggplot2::ggtitle("Distribution of raw counts per gene")
+```
+- now, we see that genes with zero expression still persist, but this is because we enforced a minimum samples
+- we see that the zero-count peak, in log-scale, is half the magnitude of the main expression peak
+- the goal is to remove extreme low-count, uninformative genes, not to eliminate all zeroes
+- thus, the distribution of counts per gene is acceptable; furthermore we do not want to overfilter as we have a small sample size
+- the genes with zero expression may simply reflect genes that are not expressed in the small control group, but expressed in the larger disease group; thus, we decided to keep them to preserve informative genes while removing extreme low-count genes
+
+#### 4.4.2 Third Approach
+
 ### 4.2 Identifier Mapping
 
 ### 4.3 Outlier Removal
