@@ -9,7 +9,7 @@
 - [7:30 PM -- 9:30 PM, 2026-01-29]: changed datasets, downloaded the data
 - [2:30 PM -- 5:00 PM, 2026-02-01]: table parsing, removing lowly expressed
 - [12:00 PM -- 3:30 PM, 2026-02-03]: quality assessment, outlier removal
-- [7:00 PM -- , 2026-02-05]: 
+- [7:00 PM -- 10:30 PM, 2026-02-05]: revised removing lowly expressed, normalization
 
 # Notes
 - structured the following sections to align as closely as possible to the headers and subheaders of the assignment
@@ -324,12 +324,44 @@ ggplot2::ggplot(pca, ggplot2::aes(x = PC1, y = PC2, color = disease_state, label
 
 ```{r}
 # Remove the technical outlier from the counts data and metadata
-data$Ctrl2 <- NULL
+data$Ctrl7 <- NULL
 head(data)
 
-metadata <- metadata[!(metadata$sample == "Ctrl2"), ]
+metadata <- metadata[!(metadata$sample == "Ctrl7"), ]
 head(metadata)
 ```
+
+- confirmed with a PCA post-removal to see the results
+
+```{r}
+
+# Reconstruct the DESeq2 object with the subsetted data
+raw_counts <- data[3:10]
+dds <- DESeq2::DESeqDataSetFromMatrix(countData = raw_counts,
+                              colData = metadata,
+                              design = ~ disease_state)
+
+# Perform a variance-stabilizing transformation
+vsd <- DESeq2::vst(dds, blind = TRUE)
+
+# Compute PCA
+pca <- stats::prcomp(t(SummarizedExperiment::assay(vsd)))
+percent_var <- (pca$sdev ^ 2) / sum(pca$sdev ^ 2) * 100
+                     
+pca <- data.frame(PC1 = pca$x[, 1], PC2 = pca$x[, 2],
+                  sample = colnames(vsd),
+                  disease_state = colData(vsd)$disease_state)
+
+# Plot the PCA
+ggplot2::ggplot(pca, ggplot2::aes(x = PC1, y = PC2, color = disease_state, label = sample)) +
+  ggplot2::geom_point(size = 3) +
+  ggrepel::geom_text_repel() +
+  ggplot2::xlab(paste0("PC1: ", round(percent_var[1], 1), "% variance")) +
+  ggplot2::ylab(paste0("PC2: ", round(percent_var[2], 1), "% variance")) +
+  ggplot2::theme_minimal() +
+  ggplot2::ggtitle("PCA of variance-stabilized counts")
+```
+- we now see that the variance has stabilized and we do not see any more outlier behaviour
 
 ### 4.4 Removing Lowly Expressed Genes
 - study did not indicate that they removed genes with low read 
