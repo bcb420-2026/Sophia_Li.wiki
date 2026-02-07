@@ -219,9 +219,125 @@ head(data)
 ```
 
 ### 4.2 Quality Assessment
-- we need to assess the data quality before performing an filtering of the raw data; I'm confused by the order said on the assignment?
-- I'll move forward with doing QA first as that is the most standard workflow
-- prepared a counts matrix without the gene metadata
+-   we must start with assessing the data quality before performing any filtering of the raw data
+-   here, we aim to detect quality failures rather than biological anomalies
+
+#### 4.2.1 Value Integrity
+
+-   first, let's perform a basic check for any non-numeric or null values
+
+```{r}
+# Assert that no non-numeric values exist in the data
+is_numeric <- !all(sapply(aabm_data, is.numeric))
+
+# Evaluate if any NAs exist in the data
+is_missing <- any(is.na(aabm_data))
+
+data.frame(test = c("Contains non-numeric values", "Contains missing values"),
+           result = c(is_numeric, is_missing))
+```
+
+-   next, lets prepare a counts matrix without the metadata
+
+```{r}
+raw_counts <- as.matrix(aabm_data[, 3:11])
+head(raw_counts)
+```
+-   we verify that there are no outlier values, let's move on
+
+#### 4.2.2 Library Sizes
+
+-   next, we start by inspecting library sizes of each sample
+```{r}
+# Compute library sizes as the sum of all counts per sample
+library_sizes <- colSums(raw_counts)
+
+# Visualize with a barplot
+barplot(library_sizes, las = 2, main = "Library sizes per sample", ylab = "Total counts")
+```
+-   here, we detect some extreme differences in orders-of-magnitude
+-   `Ctrl2` has almost double the average library size, `Ctrl7` has a very low library size, and `Ctrl8` is near average; almost a tenfold magnitude difference between `Ctrl2` and `Ctrl7`
+-   disease group samples are relatively consistent in comparison; `P21` and `P22` are 2x the median
+-   this suggests that they are severe outliers
+-   `Ctrl2` is likely over-sequenced, which is technically acceptable; downstream analysis includes size-factor normalization
+-   however, `Ctrl7` seems to have low coverage; we flag samples \< 1/3 the median as potential outliers
+-   we will further evaluate this outlier in the outlier removal section
+
+#### 4.2.3 Gene Detection
+
+-   next, we'll evaluate the gene detection rate per sample
+
+```{r}
+# Count the number of genes per sample that had reads detected
+detected_genes <- colSums(raw_counts > 0)
+
+barplot(
+    detected_genes,
+    las = 2,
+    col = "steelblue",
+    main = "Detected genes per sample",
+    ylab = "Number of detected genes"
+)
+```
+-   here, we see that gene detection is strong and consistent across all samples
+-   while we detected `Ctrl7` as an outlier relative to library size, it still has a comparable number of detected genes, even compared to `Ctrl2`; this suggests that it won't have to be removed
+
+#### 4.2.4 Counts Distribution
+
+-   next, let's visualize the counts distribution
+
+```{r}
+# Compute the Log of the counts, adding one to avoid zero
+log_counts <- log2(raw_counts + 1)
+boxplot(log_counts, las = 2, outline = FALSE, main = "Log2(count + 1) distributions")
+```
+-   again, we confirm that `Ctrl7` seems to be a persistent outlier, whereas `Ctrl2` here seems more normal
+-   this confirms not needing to remove `Ctrl7`; library size is small because each gene has fewer reads on average, but the detection rate is comparable
+-   coverage is lower and this may make it more noisy; reduced power / higher variance
+-   but, as the sample size is so small, its better to preserve it as it is still technically viable
+
+#### 4.2.5 PCA Analysis
+
+-   let's confirm this by visualizing sample-to-sample distance and see if it behaves as an outlier
+
+```{r}
+dds <- DESeq2::DESeqDataSetFromMatrix(countData = raw_counts,
+                              colData = metadata,
+                              design = ~ disease_state)
+
+# Perform a variance-stabilizing transformation
+vsd <- DESeq2::vst(dds, blind = TRUE)
+
+# Compute PCA
+pca <- stats::prcomp(t(SummarizedExperiment::assay(vsd)))
+percent_var <- (pca$sdev ^ 2) / sum(pca$sdev ^ 2) * 100
+                     
+pca <- data.frame(PC1 = pca$x[, 1], PC2 = pca$x[, 2],
+                  sample = colnames(vsd),
+                  disease_state = colData(vsd)$disease_state)
+
+# Plot the PCA
+ggplot2::ggplot(pca, ggplot2::aes(x = PC1, y = PC2, color = disease_state, label = sample)) +
+  ggplot2::geom_point(size = 3) +
+  ggrepel::geom_text_repel() +
+  ggplot2::xlab(paste0("PC1: ", round(percent_var[1], 1), "% variance")) +
+  ggplot2::ylab(paste0("PC2: ", round(percent_var[2], 1), "% variance")) +
+  ggplot2::theme_minimal() +
+  ggplot2::ggtitle("PCA of variance-stabilized counts")
+```
+-   we observe that the previously identified outlier is separating strongly along PC1
+-   clear signal it behaves differently; 39.5% of total variance
+-   technical differences dominate as the largest source of variance, likely driven by low total counts per gene
+-   thus, we flag this sample as a technical outlier
+
+
+
+
+
+
+
+
+
 
 ```{r}
 raw_counts <- as.matrix(data[, 3:11])
@@ -319,25 +435,28 @@ ggplot2::ggplot(pca, ggplot2::aes(x = PC1, y = PC2, color = disease_state, label
 
 ### 4.3 Outlier Removal
 
-- previously identified and validated `Ctrl7` as a technical outlier
-- separates strongly in the PCA and is a major source of variance, extremely low sequencing depth, significantly lower median log2(count), but average coverage for genes detected
-- while the sample size is small, and removing it would leave only two controls, the evidence that its problematic is too strong 
+## Outlier Removal
+
+-   we previously identified and validated `Ctrl7` as a technical outlier
+-   separates strongly in the PCA and is a major source of variance, extremely low sequencing depth, significantly lower median log2(count), but average coverage for genes detected
+-   while the sample size is small, and removing it would leave only two controls, the evidence that its problematic is too strong
+-   the original paper did not discuss outliers or any explicit processing and analysis of the bulk RNA-seq data provided on GEO; however, the quality assessment is too strong
 
 ```{r}
 # Remove the technical outlier from the counts data and metadata
-data$Ctrl7 <- NULL
-head(data)
-
+aabm_data$Ctrl7 <- NULL
 metadata <- metadata[!(metadata$sample == "Ctrl7"), ]
-head(metadata)
+
+head(aabm_data)
 ```
 
-- confirmed with a PCA post-removal to see the results
+-   let's again visualize using a PCA to confirm the results of the removal
 
 ```{r}
+# Fetch the raw counts from the subsetted data
+raw_counts <- aabm_data[3:10]
 
 # Reconstruct the DESeq2 object with the subsetted data
-raw_counts <- data[3:10]
 dds <- DESeq2::DESeqDataSetFromMatrix(countData = raw_counts,
                               colData = metadata,
                               design = ~ disease_state)
@@ -503,30 +622,335 @@ ggplot2::ggplot(data.frame(count = all_counts + 1), ggplot2::aes(x = count)) +
 - the genes with zero expression may simply reflect genes that are not expressed in the small control group, but expressed in the larger disease group; thus, we decided to keep them to preserve informative genes while removing extreme low-count genes
 
 #### 4.4.2 Third Approach
+- study did not indicate that they removed genes with low read
+- however, it is an important pre-filtering step
+- genes with very low counts across all libraries provide little evidence for differential expression
+-   lets do some preliminary analysis to assess if filtering is needed
+-   we compute summary statistics to evaluate the min, mean, max and IQR
+
+```{r}
+data.frame(do.call(cbind, lapply(raw_counts, summary)))
+```
+
+
+-   here, we see that the first quantile is zero for all the samples
+-   this suggests that there exists many genes that are lowly expressed
+-   next, let's analyze count distributions per gene
+
+```{r}
+counts_matrix <- as.matrix(raw_counts)
+
+# Histogram of all counts per gene, combining samples
+all_counts <- as.vector(counts_matrix)
+ggplot2::ggplot(data.frame(count = all_counts + 1), ggplot2::aes(x = count)) +
+    ggplot2::geom_histogram(binwidth = 0.2) +
+    ggplot2::scale_x_log10() +
+    ggplot2::xlab("Raw counts per gene (log scale)") +
+    ggplot2::ylab("Number of genes") +
+    ggplot2::theme_minimal() +
+    ggplot2::ggtitle("Distribution of raw counts per gene")
+```
+
+-   here, we see that the distribution is vastly dominated by genes with little to no expression
+-   the secondary peak is at around 100 counts per gene, implying there is meaningful expression
+-   we expect to see such a large magnitude of counts at or near zero as we are plotting in the log scale
+-   many genes are expressed in only a subset of samples, or not expressed in this tissue at all
+-   next, lets inspect the distribution of gene detections across samples to validate these concerns
+
+```{r}
+gene_detect <- base::rowSums(counts_matrix >= 1)
+ggplot2::ggplot(data.frame(n_samples = gene_detect), ggplot2::aes(x = n_samples)) +
+    ggplot2::geom_histogram(binwidth = 1) +
+    ggplot2::xlab("Number of samples gene is detected") +
+    ggplot2::ylab("Number of genes") +
+    ggplot2::theme_minimal() +
+    ggplot2::ggtitle("Gene detection across samples")
+```
+
+-   here, we see that the majority of genes are detected in all samples, where we see a tail towards zero that slightly increases; here, we can hypothesize the decomposition of each of these peaks
+-   the main peak at all samples may represent the core expressed transcriptome which will drive normalization and dispersion estimation
+-   the intermediate tail is likely conditionally or weakly expressed genes; this may be disease specific or low-abundance
+-   the zero-detected genes with a slight hump may simply correspond to genes not expressed in this tissue or condition
+-   comparing the magnitudes implies lowly expressed genes are minimal compared to all detected genes
+-   this motivates removal as filtering will remove a small fraction of genes but will improve variance estimation and reduce noise in downstream analysis
+
+-   we use the edgeR package to remove genes with insufficient counts
+
+```{r}
+# Initialize a DGEList and the model design
+dge <- edgeR::DGEList(counts = raw_counts, group = metadata$disease_state)
+design <- stats::model.matrix(~ disease_state, data = metadata)
+
+# Filter by expression using a minimum of three samples
+keep <- edgeR::filterByExpr(dge, design)
+filtered_dge <- dge[keep, , keep.lib.sizes = FALSE]
+
+# Filter our data object
+filtered_aabm <- aabm_data[aabm_data$ensembl_gene_id %in% rownames(filtered_dge$counts), ]
+
+# Compare the retention
+nrow(filtered_dge) / nrow(dge)
+```
+
+-   after filtering, 11516 genes remain out of 20234, meaning we kept 56.9% of all genes
+
+-   we also confirm that the coverage is sufficient, as we have 12596 genes post-processing
+
+-   now, let's perform a final inspection of the data summary post removal
+
+```{r}
+data.frame(do.call(cbind, lapply(filtered_aabm[3:10], summary)))
+```
+
+-   now, we see that the first quantile is non-zero and the mean has increased substantially
+
+-   while the minimim value is still zero, that is because we enforced a sample constraint
+
+-   let's perform a final inspection of the counts distribution after filtering
+
+```{r}
+counts_matrix <- as.matrix(filtered_aabm[3:10])
+
+# Histogram of all counts per gene, combining samples
+all_counts <- as.vector(counts_matrix)
+ggplot2::ggplot(data.frame(count = all_counts + 1), ggplot2::aes(x = count)) +
+    ggplot2::geom_histogram(binwidth = 0.2) +
+    ggplot2::scale_x_log10() +
+    ggplot2::xlab("Raw counts per gene (log scale)") +
+    ggplot2::ylab("Number of genes") +
+    ggplot2::theme_minimal() +
+    ggplot2::ggtitle("Distribution of raw counts per gene")
+```
+
+-   now, we see that genes with zero expression still persist, but this is because we enforced a minimum samples
+-   we see that the zero-count peak, in log-scale, is half the magnitude of the main expression peak
+-   the goal is to remove extreme low-count, uninformative genes, not to eliminate all zeroes
+-   thus, the distribution of counts per gene is acceptable; furthermore we do not want to overfilter as we have a small sample size
+-   the genes with zero expression may simply reflect genes that are not expressed in the small control group, but expressed in the larger disease group; thus, we decided to keep them to preserve informative genes while removing extreme low-count genes
 
 ### 4.2 Identifier Mapping
 
-### 4.3 Outlier Removal
+-   dataset already provides HUGO gene symbols, thus we will not manually map them again
+-   expression values not unique to specific genes typically mean multiple rows map to the same gene symbol, or single rows map to multiple genes; this would require us to collapse them or discard if rare enough
+-   let's first identify if any gene IDs were unable to be mapped to a symbol (e.g. they're missing)
+-   while each gene ID uniquely maps to a gene symbol, it is possible (albeit rare) that multiple gene symbols may be mapped, let's inspect for this
+
+```{r}
+# Identify the number of gene IDs that don't have a gene symbol
+missing_symbol <- sum(is.na(filtered_aabm$hgnc_symbol))
+
+# Compute the unique gene symbol coverage
+total_genes <- nrow(filtered_aabm)
+unique_genes <- length(unique(filtered_aabm$hgnc_symbol))
+symbol_coverage <- (unique_genes / total_genes) * 100
+
+# Identify if any rows are mapped to multiple genes
+multi_mapped <- sum(grepl(";", filtered_aabm$hgnc_symbol, fixed = TRUE), na.rm = FALSE)
+
+data.frame(test = c("Number of Missing Symbols", 
+                    "Symbol Coverage", 
+                    "Number of Multi-Mapped Symbols"),
+           result = c(missing_symbol, symbol_coverage, multi_mapped))
+```
+
+-   here, we see that we have no missing symbols, full coverage, and no rows mapped to multiple gene symbols
+-   now that we've confirmed that all HUGO symbols are properly mapped, let's drop the ensembl gene IDs and use the symbols moving forward
+
+```{r}
+# Set the rownames as the HUGO symbols and drop the gene columns
+aabm_data <- filtered_aabm
+rownames(aabm_data) <- aabm_data$hgnc_symbol
+aabm_data$ensembl_gene_id <- NULL
+aabm_data$hgnc_symbol <- NULL
+head(aabm_data)
+```
+-   our data is clean and ready for quality control and downstream analysis
 
 ## 5. Normalization
 
+-   let's first visualize the distribution of the data using boxplots
+
+```{r}
+# Compute the log2 of the raw counts
+long_data <- aabm_data %>%
+  mutate(gene = rownames(aabm_data)) %>%
+  pivot_longer(-gene, names_to = 'sample', values_to = 'value') %>%
+  mutate(value = log2(value + 1))
+
+ggplot(long_data, aes(x = sample, y = value)) +
+  geom_boxplot(outlier.size = 0.2) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
+  labs(title = "Boxplot of RNA-Seq Data per Sample", x = "Sample", y = ylab)
+```
+-   let's next visualize the distribution of the data using a density plot
+
+```{r}
+ggplot(long_data, aes(x = value, colour = sample)) +
+  geom_density() +
+  theme_bw() +
+  labs(title = "Density Plot of Clean RNA-Seq Data per Sample") +
+  guides(colour = "none")
+```
+
 ### 5.1 TMM Transformation
 
-### 5.2 Outlier Analysis
+-   let's perform sample-based normalization using TMM
+-   naive normalization assumes that most genes are equally expressed across samples, but this often fails
+-   this causes fold-change estimates for most genes to become biased
+-   TMM normalizes by computing a weighted trimmed mean of log-fold changes (M-values)
+-   this adjusts for library composition differences, not just total counts; thus, producing scaling factors that allow for more accurate comparison for most genes, especially in heterogeneous datasets
+-   normalizes by selecting a reference sample and computing fold changes relative to it
+
+```{r}
+# Recreate the DGEList object using the cleaned data
+dge <- edgeR::DGEList(counts = aabm_data, group = metadata$disease_state)
+dge <- edgeR::calcNormFactors(dge, method = "TMM")
+normalized_counts <- data.frame(cpm(dge))
+
+head(normalized_counts)
+```
+-   lets re-analyze the distribution again after normalization
+```{r}
+normalized_long <- normalized_counts %>%
+  mutate(gene = rownames(normalized_counts)) %>%
+  pivot_longer(-gene, names_to = 'sample', values_to = 'value') %>%
+  mutate(value = log2(value + 1))
+
+ggplot(normalized_long, aes(x = value, colour = sample)) +
+  geom_density() +
+  theme_bw() +
+  labs(title = "Density Plot of Clean RNA-Seq Data per Sample") +
+  guides(colour = "none")
+```
+-   here, we see that the relative distribution of counts within each sample stays the same, as TMM rescales the counts across samples to account for differences in library size; magnitude and shape stay the same
+-   we see that variability across samples is reduced, especially in the tails of the distribution, where the distributions align more closely together asthe impact of library size differences is scaled
+-   we further see the that the peak shifted back in log-space as each distribution, after normalization, shifts towards the global average; this change is small as the library sizes in the dataset are not dramatically different
+
+
+### 5.2 Replicate Analysis
+-   now that our data has been cleaned and normalized, we need to identify if technical replicates exist in the data
+-   biological replicates are kept separate for variance estimates in differential expression analysis
+-   if they exist, we need to resolve technical replicates; typically by summing per biological sample
+-   we were not provided replicate data in the metadata, thus we must analyze whether any samples are unusually similar or duplicated to verify consistency across samples
+-   we do this post cleaning and normalization to reflect true biological similarity, rather than simple sequencing depth differences
+-   let's generate a pairwise correlation heatmap on the normalzied data to check that no samples are duplicates or unusually similar
+-   we'll focus on the top 500 most variable genes to reduce noise from uninformative low-expression genes
+
+```{r}
+# Subset for the top variable genes for a clearer correlation structure
+top_var_genes <- head(order(matrixStats::rowVars(as.matrix(normalized_counts)), decreasing = TRUE), 500)
+
+# Compute pairwise Pearson correlations between samples
+correlation <- stats::cor(normalized_counts[top_var_genes, ], method = "pearson")
+
+# Visualize as a heatmap
+pheatmap::pheatmap(
+  correlation,
+  clustering_distance_rows = "euclidean",
+  clustering_distance_cols = "euclidean",
+  clustering_method = "complete",
+  main = "Sample-Sample Correlation Heatmap",
+  display_numbers = TRUE
+)
+```
+-   we see here that samples `P18` and `P20` show a correlaton of 0.89, `Ctrl8` and `P19` a correlation of 0.90, and `Ctrl2` and `P21` a correlation of 0.88, as the highest correlation we found
+-   we typically flag technical replicates when they have a sample-sample correlation in the range greater than 0.95-0.99, thus we don't flag any; no pairs have near-perfect correlation
+-   high correlation between some disease and control samples is not unusual in homogeneous cell populations (e.g. Lin-CD34+ bone marrow)
+-   no hidden duplicates exist
+-   now that the data has been assessed, quality controlled, cleaned, and normalized, we can move ahead with differential gene expression
+
+```{r}
+# Clean up intermediate values
+rm(correlation, normalized_long, top_var_genes)
+```
 
 ## 6. Differential Gene Expression
 
 ### 6.1 Data Separation
-- MDS plot
+- to visualize the relationship between samples, we'll visualize an MDS plot
+- assess similiarities between samples based on their expression profiles
+- evaluate how well samples group based on biological characteristics; we'll visualize by disease state
+- we expect that samples will cluster based on how similar their gene expression is
 
-### 6.2 Differential Analysis
+```{r}
+limma::plotMDS(dge, labels = NULL, pch = 1, 
+               col = c("red", "blue")[factor(metadata$disease_state)])
+legend("bottomright", legend = levels(factor(metadata$disease_state)),
+       pch = c(1), col = c("red", "blue"), title = "Disease State",
+       bty = 'n', cex = 0.75)
+mtext("MDS Plot of AABM RNA-Seq Data coloured by Disease State", 
+      side = 1, line = 4, cex = 0.75)
+```
+- while we see tight clustering of the control samples and some structure within the disease group, namely two subclusters and two outliers, the small sample size prevents us from concluding a clear separation between disease state
 
-### 6.3 Multiple Hypothesis Testing
-- how many genes passed p-value correction
+### 6.2 Data Variance
+- next, let's visualize the dispersion of the dataset
+- we expect RNA-seq data to follow a negative binomial distribution
+-large dispersion suggests large variability in gene expression; this could be biologically meaningful or technical variation
 
-### 6.4 Analysis Results
-- visualize amount of differentially expressed genes using MA plot or volcano plot; highlight genes of interest
-- visualize top hits using heatmap; do conditions cluster together? why or why not
+```{r}
+dge <- edgeR::estimateDisp(dge, design)
+edgeR::plotBCV(dispersion, col.tagwise = "red", col.common = "black")
+mtext("Dispersion Plot of AABM RNA-Seq Data", side = 1, line = 4, cex = 0.75)
+```
+- we see a downwards slope in BCV as log-CPM increases, we expect this as lowly expressed genes are more variable, whereas highly expressed genes tend to have lower relative variation
+- this further justifies removing lowly expressed genes as they may contribute more noise
+- while the common dispersion estimate across all genes, at ~0.8, is high, it is reasonable given the small sample size; we saw biological heterogeneity in the disease group in the MDS plot
+- we don't see any evidence of technical failure or abnormal library effects
+- next, let's examine the overal distribution of variance across all genes
+
+```{r}
+edgeR::plotMeanVar(dge, show.raw.vars = TRUE, NBline = TRUE)
+mtext("Mean-Variance Plot of AABM RNA-Seq Data with the Negative Binomial Line",
+      side = 1, line = 4, cex = 0.75)
+```
+- here, we see that our dataset closely follows a negative binomial distribution
+- thus, we'll perform differential analysis using `edgeR`
+
+### 6.3 Differential Analysis
+- lets use the `edgeR` package to run the differential expression test
+
+```{r}
+# Create a contrast to test disease versus control
+contrast <- makeContrasts(
+  non_SAA_vs_Ctrl = disease_statenon_SAA - disease_stateCtrl,
+  levels = design
+)
+
+# Fit the data dispersion to the model and test for DE on the disease state
+fit <- edgeR::glmQLFit(dge, design)
+qlf <- edgeR::glmQLFTest(fit, contrast = contrast)
+
+# Retrieve the top hits by p-value
+top_hits <- edgeR::topTags(qlf, sort.by = "PValue", n = nrow(normalized_counts))
+top_hits <- as.data.frame(top_hits$table)
+
+head(top_hits)
+```
+
+- we further restrict our differentially expressed genes by a p-value < 0.05 to assess for statistical significance
+- we used this threshold because it is the standard used test for significance
+
+```{r}
+significant_hits <- top_hits[top_hits$PValue < 0.05, ]
+dim(significant_hits)
+```
+- we get 910 significantly differentially expressed genes in this dataset
+
+### 6.4 Multiple Hypothesis Testing
+- we must apply BH correction to control for the false discovery rate; this uses FDR values
+- need to control for how many genes we actually expect to be statistically significant by chance
+- we'll use a cutoff of 0.1; this is the acceptable case for exploratory studies
+
+```{r}
+significant_hits <- top_hits[top_hits$FDR <= 0.1 & top_hits$PValue < 0.05, ]
+head(significant_hits)
+```
+- after filtering, we're left with 22 genes that are significantly differentially expressed that survived both BH correction and p-value threshold
+
+### 6.5 Analysis Results
+...
 
 # Conclusion
 
