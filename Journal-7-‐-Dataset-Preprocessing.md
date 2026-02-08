@@ -12,7 +12,8 @@ Complete assignment 1 as defined in the handout.
 - [2:30 PM -- 5:00 PM, 2026-02-01]: table parsing, removing lowly expressed
 - [12:00 PM -- 3:30 PM, 2026-02-03]: quality assessment, outlier removal
 - [7:00 PM -- 10:30 PM, 2026-02-05]: revised removing lowly expressed, normalization
-- [1:00 PM -- 7:00 PM 2026-02-06]: replicate analysis, differential analysis
+- [1:00 PM -- 7:00 PM, 2026-02-06]: replicate analysis, differential analysis
+- [2:00 PM -- ... PM, 2026-02-08]: differential analysis, visualizations
 
 # Notes
 - structured the following sections to align as closely as possible to the headers and subheaders of the assignment
@@ -952,7 +953,90 @@ head(significant_hits)
 - after filtering, we're left with 22 genes that are significantly differentially expressed that survived both BH correction and p-value threshold
 
 ### 6.5 Analysis Results
-...
+
+#### 6.5.1 Volcano Plot
+
+- first, we'll visualize our significantly differentially expressed genes using a volcano plot
+- we use this plot to visualize the upregulated and downtregulated genes in our dataset and evaluate them against p-value, BH correction, and log-fold-change thresholds
+- we'll highlight genes of interest that pass these thresholds
+
+```{r}
+# Categorize whether a gene is differentially expressed or not by p-value
+top_hits$direction <- "Not Significant"
+top_hits$direction[top_hits$logFC > 1.0 & top_hits$PValue < 0.05] <- "Up"
+top_hits$direction[top_hits$logFC < -1.0 & top_hits$PValue < 0.05] <- "Down"
+
+# Label genes that pass BH correction
+top_hits$label <- NA
+top_hits$label[top_hits$FDR < 0.05] <- top_hits$gene_symbol[top_hits$FDR < 0.05]
+
+# Plot a volcano plot with all annotations
+ggplot2::ggplot(top_hits, ggplot2::aes(x = logFC, 
+                                       y = -log10(PValue), 
+                                       col = direction)) +
+  ggplot2::geom_point(alpha = 0.6) +
+  ggplot2::geom_point(data = subset(top_hits, !is.na(label)), shape = 8, size = 3) +
+  ggplot2::theme_minimal() +
+  ggrepel::geom_text_repel(ggplot2::aes(label = label), max.overlaps = 20) +
+  scale_color_manual(values = c("Up" = "red", "Down" = "blue", "Not Significant" = "grey")) +
+  geom_vline(xintercept = c(-1.0, 1.0), col = "red") +
+  geom_hline(yintercept = -log10(0.05), col = "red") +
+  ggplot2::labs(
+    title = "Differential Expression: Disease versus Control",
+    x = "log2 fold-change",
+    y = "-log10(p-value)"
+  )
+```
+- here, we see that in our FDR-corrected genes, all eight are downregulated
+- this may imply consistent repression in the disease state compared to the controls as reference
+- however, this is interpretted with caution; the small sample size limits statistical power
+
+#### 6.5.2 Heatmap
+
+- next, we'll visualize our top hits using a heatmap; how the significantly expressed genes separate according to disease state
+- we'll visualize all genes with P-value < 0.05, rather than FDR < 0.05, which has very limited results
+
+```{r}
+# Extract results that pass the p-value threshold
+pval_hits <- rownames(top_hits[top_hits$PValue < 0.05, ])
+
+# Fetch the normalized counts of all p-value significant hits
+pval_counts <- normalized_counts[which(rownames(normalized_counts) %in% pval_hits), ]
+
+# Row-normalize the data
+heatmap_top_hits <- t(scale(t(pval_counts)))
+
+# Create a colour mapping for disease state
+heatmap_col = colorRamp2(c(min(heatmap_top_hits), 0, max(heatmap_top_hits)),
+                         c("blue", "white", "red"))
+state_colours <- c("green", "purple")
+names(state_colours) <- unique(metadata$disease_state)
+
+# Annotate by disease state
+annotation <- ComplexHeatmap::HeatmapAnnotation(df = data.frame(aabm = metadata$disease_state),
+                                                col = list(aabm = state_colours), show_legend = TRUE)
+
+# Plot the heatmap
+ComplexHeatmap::Heatmap(
+  as.matrix(heatmap_top_hits),
+  top_annotation = annotation,
+  column_split = metadata$disease_state,
+  cluster_rows = TRUE, cluster_columns = TRUE,
+  show_row_dend = TRUE, show_column_dend = TRUE,
+  col = heatmap_col,
+  show_column_names = FALSE, show_row_names = FALSE,
+  show_heatmap_legend = TRUE,
+  column_title = ("Top Differentially Expressed Genes in AABM vs. Healthy Samples")
+)
+```
+- here, we see that the conditions do cluster together; particularly, controls cluster together strongly
+- controls show high internal consistency; both controls share the same direction of deviation
+- approximately half of the genes show higher relative expression in the controls and uniform mild repression in the disease with consistent direction but modest effect sizes
+- disease samples are more heterogeneousm but also cluster together with its own sub-groups
+- other half of the disease samples show mixed directions, likely reflects biological heterogeneity
+- controls cluster tightly together in both the PCA, heatmap, and MDS analyses
+- disease samples do not form a tight cluster, often forming subclusters; this reflects what we saw in the PCA analysis; likely again, reflects biological heterogeneity
+- small sample size accentuates the variability in the disease size
 
 # Conclusion
 
