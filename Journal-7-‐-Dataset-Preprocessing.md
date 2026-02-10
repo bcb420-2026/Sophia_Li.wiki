@@ -1039,7 +1039,3 @@ ComplexHeatmap::Heatmap(
 - controls cluster tightly together in both the PCA, heatmap, and MDS analyses
 - disease samples do not form a tight cluster, often forming subclusters; this reflects what we saw in the PCA analysis; likely again, reflects biological heterogeneity
 - small sample size accentuates the variability in the disease size
-
-# Conclusion
-
-# References
