@@ -13,7 +13,9 @@ Complete assignment 1 as defined in the handout.
 - [12:00 PM -- 3:30 PM, 2026-02-03]: quality assessment, outlier removal
 - [7:00 PM -- 10:30 PM, 2026-02-05]: revised removing lowly expressed, normalization
 - [1:00 PM -- 7:00 PM, 2026-02-06]: replicate analysis, differential analysis
-- [2:00 PM -- ... PM, 2026-02-08]: differential analysis, visualizations
+- [2:00 PM -- 5:00 PM, 2026-02-08]: differential analysis, visualizations
+- [10:30 AM -- 9:00 PM, 2026-02-09]: partially finished final draft
+- [1:00 PM -- ..., 2026-02-10]: finished final draft
 
 # Notes
 - structured the following sections to align as closely as possible to the headers and subheaders of the assignment
