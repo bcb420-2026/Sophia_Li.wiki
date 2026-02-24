@@ -3,6 +3,8 @@ Complete the Annotation sources journal entry assignment.
 
 # Duration
 
+**Estimate:** 0.5 h; **Actual:** 0.5 h; **Date Start:** 2026-02-23; **Date End:** 2026-02-23
+
 # Procedure
 
 **1. What sort of data is it? What sort of information does it offer us?**
