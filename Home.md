@@ -33,6 +33,12 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 5. [Plagiarism](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-5-%E2%80%90-Plagiarism)
 
+6. [Dataset Selection](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-6-%E2%80%90-Dataset-Selection)
+
+7. [Dataset Preprocessing](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-7-%E2%80%90-Dataset-Preprocessing)
+
+8. [test]
+
 ## Homework Assignments
 
 1. [Docker](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-%E2%80%90-Docker-Set%E2%80%90up)
@@ -40,6 +46,10 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 2. [GEO Exploration](https://github.com/bcb420-2026/Sophia_Li/wiki/Homework-2-%E2%80%90-GEO-Exploration)
 
 3. [Identifier Mapping](https://github.com/bcb420-2026/Sophia_Li/wiki/Homework-3-%E2%80%90-Identifier-Mapping)
+
+4. [Normalization](https://github.com/bcb420-2026/Sophia_Li/wiki/Homework-4-%E2%80%90-Normalization)
+
+5. [Differential Expression](https://github.com/bcb420-2026/Sophia_Li/wiki/Homework-5-%E2%80%90-Differential-Expression)
 
 ## Lecture Material
 
