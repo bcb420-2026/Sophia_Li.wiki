@@ -37,7 +37,7 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 7. [Dataset Preprocessing](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-7-%E2%80%90-Dataset-Preprocessing)
 
-8. [test]
+8. [Annotation Sources](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-8-%E2%80%90-Annotation-Sources)
 
 ## Homework Assignments
 
@@ -54,3 +54,5 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 ## Lecture Material
 
 1. [Expression Data](https://github.com/bcb420-2026/Sophia_Li/wiki/Lecture-1-%E2%80%90-Expression-Data)
+
+2. [Identifier Mapping](https://github.com/bcb420-2026/Sophia_Li/wiki/Lecture-2-%E2%80%90-Identifier-Mapping)
