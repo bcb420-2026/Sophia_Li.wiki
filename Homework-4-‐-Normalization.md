@@ -4,7 +4,7 @@ Work through the in-class exercise identifier mapping bookdown.
 
 # Duration
 
-**Estimated:** 0.5h; **Actual:** 0.5h; **Date Start:** 2026-03-02; **Date End: 2026-03-02
+**Estimated:** 0.5h; **Actual:** 0.5h; **Date Start:** 2026-03-02; **Date End:** 2026-03-02
 
 # Notes
 
