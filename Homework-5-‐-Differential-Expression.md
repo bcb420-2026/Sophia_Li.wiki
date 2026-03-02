@@ -4,7 +4,7 @@ Work through the in-class exercise differential expression bookdown.
 
 # Duration
 
-**Estimate: ** 0.5h; **Actual:** 0.5h; **Date Start:** 2026-03-02; **Date End:** 2026-03-02
+**Estimate:** 0.5h; **Actual:** 0.5h; **Date Start:** 2026-03-02; **Date End:** 2026-03-02
 
 # Notes
 
