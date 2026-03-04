@@ -4,7 +4,7 @@ Work through the in-class exercise G:Profiler.
 
 # Duration
 
-**Estimated:** 0.5h; **Actual:** 0.5h; **Date Start:** 2026-03-03; **Date End:** 2026-03-3
+**Estimated:** 0.5h; **Actual:** 0.5h; **Date Start:** 2026-03-03; **Date End:** 2026-03-04
 
 # Notes 
 
