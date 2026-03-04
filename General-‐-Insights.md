@@ -15,4 +15,7 @@ Document high-level ideas, observations, experiences, and insights with the cour
 - I make the personal choice of not backing up my laptop because of this; there are no files that exist on this device that either do not exist on a different device (family has an AirPort Time Capsule)
 - otherwise, Time Machine is enabled and configured on this device as a backup
 
+## 3. RNA-Seq Preprocessing
+- filtering for lowly expressed genes should be performed strictly before normalization
+
 # References
