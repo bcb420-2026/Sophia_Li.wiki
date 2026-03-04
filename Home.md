@@ -51,6 +51,8 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 5. [Differential Expression](https://github.com/bcb420-2026/Sophia_Li/wiki/Homework-5-%E2%80%90-Differential-Expression)
 
+6. [G:Profiler](https://github.com/bcb420-2026/Sophia_Li/wiki/Homework-6-%E2%80%90-G:Profiler)
+
 ## Lecture Material
 
 1. [Expression Data](https://github.com/bcb420-2026/Sophia_Li/wiki/Lecture-1-%E2%80%90-Expression-Data)
