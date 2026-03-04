@@ -4,7 +4,7 @@ Work through the in-class exercise GSEA.
 
 # Duration
 
-**Estimate:** 0.5 h; **Actual:** 0.5 h; **Date Start:** 2026-03-04; **Date End:** 2026-03-04
+**Estimate:** 0.5 h; **Actual:** 1.0 h; **Date Start:** 2026-03-04; **Date End:** 2026-03-04
 
 # Notes
 
