@@ -1,0 +1,256 @@
+# Overview
+
+Complete assignment 2 as defined in the handout.
+
+# Duration
+
+**Estimate:** 20.0 h; **Actual:** ...; **Date Start:** 2026-03-05; **Date End:** ...
+
+# Development Log
+
+- [10:00 AM -- 5:00 PM, 2026-03-05]: completed thresholded analysis, began non-thresholded
+
+# Notes
+
+## 1. Dataset Preparation
+
+### 1.1 Preprocessing Protocol
+
+-   dataset acquisition, parsing, filtering, quality assessment, and normalization was performed in assignment 1 already
+-   lowly expressed genes were removed using the `edgeR` package
+-   an outlier from the healthy control group was removed after quality assessment
+-   TMM normalization was performed using the the `edgeR` package
+
+```{r, message = FALSE, warning = FALSE}
+library(gprofiler2)
+library(dplyr)
+```
+
+-   we will use the intermediate and final objects produced by assignment 1 for this assignment
+
+### 1.2 Data Importation
+
+-   first, we start by importing all packages needed for this analysis
+
+```{r, message = FALSE, warning = FALSE}
+
+```
+
+-   we'll load our normalized counts data, metadata, and differential expression results from assignment 1
+
+```{r, message = FALSE, warning = FALSE}
+# Load the data from `.csv` format
+aa_data   <- read.csv("aa_normalized_data.csv")
+metadata  <- read.csv("aa_metadata.csv")
+diff_expr <- read.csv("aa_differential_expression.csv")
+
+# Set the gene symbols as the index
+rownames(aa_data)   <- aa_data$X
+rownames(metadata)  <- metadata$X
+rownames(diff_expr) <- diff_expr$gene_symbol
+
+# Remove the gene symbol artifact (not differential expression)
+aa_data$X  <- NULL
+metadata$X <- NULL
+```
+
+## 2. Thresholded Over-Representation Analysis
+
+-   enrichment analysis, also referred to as over-representation analysis, aims to determine if any gene lists are statistically over-represented in our set of differentially expressed genes (prelim ORA lecture)
+-   we evaluate this based on the number of overlapping genes between the sets compared to what we would expect when assuming a random distribution
+-   to do this, we must define a threshold of statistical significance to identify genes in our list that are enriched versus depleted in our disease states
+
+### 2.1 Gene Set Definition
+
+- to perform our analysis, we must first define our sets of upregulated and downregulated genes from our list of differentially expressed genes
+- we will define our thresholds using p-values, which describes statistical significance, and fold-change, which describes how strong the effect is between our disease groups
+- while FDR-adjusted p-values are typically used, our results in assignment 1 show very limited hits of eight downregulated and no upregulated genes; this is insufficient to perform over-representation analysis informatively
+- this is because our limited sample size causes multiple-testing correction to become very severe
+- while over-representation analysis does not require a strictly defined minimum gene set size, this is too small and will produce unstable enrichment results
+- thus, rather than using unadjusted p-values, we will use a threshold of FDR < 0.25 to define exploratory hits for pathway discovery; we will use log-FC \> 1.0 and log-FC \< -1.0 for upregulated and downregulated, respectively
+
+```{r, message = FALSE, warning = FALSE}
+# Define the upregulated and downregulated sets with the thresholds
+upregulated_genes <- diff_expr$gene_symbol[which(diff_expr$FDR < 0.25 & diff_expr$logFC > 1.0)]
+downregulated_genes <- diff_expr$gene_symbol[which(diff_expr$FDR < 0.25 & diff_expr$logFC < -1.0)]
+
+# Define a set of all significant hits
+ora_geneset <- union(upregulated_genes, downregulated_genes)
+```
+
+- after applying our threshold, we have 59 downregulated and 24 upregulated genes
+- while the number of upregulated genes is small, the stability of the analsis should be acceptable, but limited, and thus interpreted with caution
+
+- the `gprofiler2` package will be used to perform over-representation analysis as the most commonly used and regularly maintained tool for thresholded analysis
+- GO biological processes, Reactome, and KEGG are used as the annotation sources for our analysis; these were chosen as they are commonly used for bulk RNA-seq datasets to cover general pathways and ontology databases
+- the original paper did not perform over-representation analysis, so we made our own informed decisions on our choices of method and annotation sources
+
+### 2.2 Analysis of Upregulated Genes
+
+- to begin, we will first perform our analysis on the upregulated gene set
+
+```{r, message = FALSE, warning = FALSE}
+# Run the `g:Profiler` package on the upregulated genes as the query set
+upreg_gprofiler_results <- gprofiler2::gost(
+  query = upregulated_genes,
+  significant = TRUE,
+  ordered_query = FALSE,
+  exclude_iea = TRUE,
+  correction_method = "fdr",
+  organism = "hsapiens",
+  sources = c("GO:BP", "REAC", "KEGG")
+)
+
+# Parse the ORA results into a cleaned dataframe
+upreg_ora_results <- upreg_gprofiler_results$result %>%
+  dplyr::select(-query, -significant, -parents, -source_order, -recall,
+         -effective_domain_size)
+```
+
+- here, we see that there are eight significantly enriched pathways in our upregulated gene set, generally revolving around the immune system, B cells, and cell and lymphocyte activation
+- we see that all top hits are in the GO annotation set, there were no significant hits in Reactome or KEGG
+
+### 2.3 Analysis of Downregulated Genes
+
+- next, we will perform our analysis on the downregulated gene set
+- notably, we saw all significantly differentially expressed genes were downregulated with a threshold of FDR < 0.05 in assignmnet 1
+- while we are using an exploratory set of downregulated genes with a looser threshold for significance, our results will still be informative regarding the expression profiles between disease groups
+
+```{r, message = FALSE, warning = FALSE}
+# Run the `g:Profiler` package on the downregulated genes as the query set
+downreg_gprofiler_results <- gprofiler2::gost(
+  query = downregulated_genes,
+  significant = TRUE,
+  ordered_query = FALSE,
+  exclude_iea = TRUE,
+  correction_method = "fdr",
+  organism = "hsapiens",
+  sources = c("GO:BP", "REAC", "KEGG")
+)
+
+# Parse the ORA results into a cleaned dataframe
+downreg_ora_results <- downreg_gprofiler_results$result %>%
+  dplyr::select(-query, -significant, -parents, -source_order, -recall,
+         -effective_domain_size)
+```
+
+- we similarly see eight significantly enriched pathways in our downregulated gene set, with a broader scope than the upregulated genes
+- alternatively, we see that all hits are from the Reactome annotation set, with no hits in Reactome or GO
+
+### 2.4 Analysis of All Significant Genes
+
+- finally, let's perform the analysis on all significant genes together
+
+```{r, message = FALSE, warning = FALSE}
+# Run the `g:Profiler` package on the downregulated genes as the query set
+ora_gprofiler_results <- gprofiler2::gost(
+  query = ora_geneset,
+  significant = TRUE,
+  ordered_query = FALSE,
+  exclude_iea = TRUE,
+  correction_method = "fdr",
+  organism = "hsapiens",
+  sources = c("GO:BP", "REAC", "KEGG")
+)
+
+# Parse the ORA results into a cleaned dataframe
+ora_results <- ora_gprofiler_results$result %>%
+  dplyr::select(-query, -significant, -parents, -source_order, -recall,
+         -effective_domain_size)
+```
+
+- surprisingly, we get five significantly enriched pathways, we would expect there to be none as pathways are typically upregulated or downregulated
+
+## 3. Non-Thresholded Gene Set Enrichment Analysis
+
+- in contrast to over-representation analysis that uses a threshold to define sets of upregulated and downregulated genes, non-thresholded gene set enrichment analysis uses all genes that are differentially expressed and ranks them by a differential statistic
+- we will rank our differentially expressed genes, as outputted by our analysis in assignment 1, by p-value and fold-change to create a signed ranking score
+
+```{r, message = FALSE, warning = FALSE}
+# Rank the differentially expressed genes by ranking score (p-value & FC)
+ranked_genes <- diff_expr %>%
+  dplyr::arrange(PValue) %>%
+  dplyr::mutate(rank = -log10(PValue) * sign(logFC)) %>%
+  dplyr::select(gene_symbol, rank)
+
+# Rename the gene_symbol column to gene for compatibility with GSEA
+colnames(ranked_genes)[1] <- "gene"
+
+# Save the ranked genes as a `.rnk` file for GSEA
+write.table(
+  ranked_genes,
+  file      = "aa_vs_healthy.rnk",
+  sep       = "\t",
+  row.names = FALSE, 
+  col.names = FALSE,
+  quote     = FALSE
+)
+```
+
+- next, we require a geneset to extract pathways from
+- we will retrieve the September 1 2025 release from the Bader lab
+- note that this version is explicitly used, rather than the latest release, because duplicate gene set names are present in the gene set; the March 02 2026 release, the latest release at the time of this analysis was performed, is not standard GMT format and is thus not exported correctly
+
+```{r, message = FALSE, warning = FALSE}
+# Fetch the (09/01/2025) release from when this analysis was performed 
+gmt_url = "https://download.baderlab.org/EM_Genesets/September_01_2025/Human/symbol/"
+gmt_file = "Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt"
+dest_gmt_file = file.path("/home/rstudio/projects", gmt_file)
+
+# Download the geneset if its not found at the specified destination
+if (!file.exists(dest_gmt_file)) {
+  download.file(
+    paste(gmt_url, gmt_file, sep = ""),
+    destfile = dest_gmt_file
+  )
+}
+```
+
+- we use the `GSEA` package to perform the enrichment analysis
+- the `run_gsea` flag is set to FALSE to avoid repeatedly querying during compilation, set this flag to TRUE to query `GSEA` again
+- the `bcb420-winter-2026` docker image contains the GSEA jar file required to run this function
+
+```{r, message = FALSE, warning = FALSE}
+# Set this to TRUE to run a new instance of GSEA
+run_gsea <- FALSE
+
+# Set GSEA parameters based on your current directory paths
+analysis_name <- "aa_vs_healthy"
+working_dir <- "./"
+output_dir <- "./gsea_results"
+rnk_file <- "./aa_vs_healthy.rnk"
+gsea_jar <- "/home/rstudio/GSEA_4.4.0/gsea-cli.sh"
+
+# Run a new instance of GSEA if toggled
+if (run_gsea) {
+  command <- paste(
+    "", gsea_jar,  
+    "GSEAPreRanked -gmx", dest_gmt_file, 
+    "-rnk", file.path(working_dir, rnk_file), 
+    "-collapse false -nperm 1000 -scoring_scheme weighted", 
+    "-rpt_label ", analysis_name,
+    "  -plot_top_x 20 -rnd_seed 12345  -set_max 200",  
+    " -set_min 15 -zip_report false ",
+    " -out", output_dir, 
+    " > gsea_output.txt", sep = " "
+  )
+  system(command)
+}
+```
+
+- the analysis outputs its results in an `HTML` file, which we will parse
+- if a new `GSEA` query was performed, update the `gsea_results_dir` with the outputted directory name
+
+```{r, message = FALSE, warning = FALSE}
+# Change this path if a new query was performed
+gsea_results_dir <- "aa_vs_healthy.GseaPreranked.1772746541462"
+
+# Extract the results and embed it
+gsea_results <- file.path(output_dir, gsea_results_dir, "index.html")
+htmltools::tags$iframe(
+  sr = gsea_results,
+  height = "500px",
+  width = "100%",
+  frameborder = "0"
+)
+```
