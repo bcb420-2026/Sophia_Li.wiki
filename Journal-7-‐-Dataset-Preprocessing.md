@@ -4,7 +4,7 @@ Complete assignment 1 as defined in the handout.
 
 # Duration
 
-**Estimate:** 5.0 h; **Actual:** ...; **Date Start:** 2026-01-28; **Date End:** ...
+**Estimate:** 5.0 h; **Actual:** 20.0 h; **Date Start:** 2026-01-28; **Date End:** 2026-02-10
 
 # Development Log
 - [3:00 PM - 5:30 PM, 2026-01-28]: initialized journal entry structure and filled out until section 2.2
@@ -15,7 +15,7 @@ Complete assignment 1 as defined in the handout.
 - [1:00 PM -- 7:00 PM, 2026-02-06]: replicate analysis, differential analysis
 - [2:00 PM -- 5:00 PM, 2026-02-08]: differential analysis, visualizations
 - [10:30 AM -- 9:00 PM, 2026-02-09]: partially finished final draft
-- [1:00 PM -- ..., 2026-02-10]: finished final draft
+- [1:00 PM -- 9:00 PM, 2026-02-10]: finished final draft
 
 # Notes
 - structured the following sections to align as closely as possible to the headers and subheaders of the assignment
