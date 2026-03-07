@@ -9,6 +9,7 @@ Complete assignment 2 as defined in the handout.
 # Development Log
 
 - [10:00 AM -- 5:00 PM, 2026-03-05]: completed thresholded analysis, began non-thresholded
+- [5:30 PM -- 6:30 PM, 2026-03-07]: ...
 
 # Notes
 
