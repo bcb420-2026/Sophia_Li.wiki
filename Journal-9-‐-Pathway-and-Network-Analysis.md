@@ -9,7 +9,8 @@ Complete assignment 2 as defined in the handout.
 # Development Log
 
 - [10:00 AM -- 5:00 PM, 2026-03-05]: completed thresholded analysis, began non-thresholded
-- [5:30 PM -- 6:30 PM, 2026-03-07]: ...
+- [5:30 PM -- 6:30 PM, 2026-03-07]: completed non-thresholded, started enrichment map
+- [5:00 PM -- 10:00 PM, 2026-03-08]: completed enrichment map, started interpretation
 
 # Notes
 
@@ -254,4 +255,82 @@ htmltools::tags$iframe(
   width = "100%",
   frameborder = "0"
 )
+```
+- the importation isn't working correctly, trying the following instead:
+```{r, message = FALSE, warning = FALSE, results = "asis", echo = FALSE}
+# Change this path if a new query was performed
+gsea_results_dir <- "aa_vs_healthy.GseaPreranked.1772746541462"
+
+# Extract the results and embed it
+gsea_results <- file.path(output_dir, gsea_results_dir, "index.html")
+cat(sprintf(
+  '<iframe src="%s" height="800px" width="100%%" frameborder="0"></iframe>',
+  gsea_results
+))
+```
+- here, we see that 3248 out of 4894 gene sets are upregulated in our disease state
+- this is versus 1646 out of 4894 gene sets are upregulated in our control state
+- furthermore, we see that our gene set size filters (15-200) filtered out 14077 out of 18971 gene sets, resulting in the remaining 4894 used in our analysis
+
+## Enrichment Map
+
+- to better interpret our non-thresholded enrichment results, we will generate an enrichment plot, a specialized type of network plot, using the `Cytoscape` web-tool
+- the 3.10.4 version of the `Cytoscape` application was used over the browser tool
+- the EnrichmentMap pipeline collection was used in the applicaiton as downlaoded from the Cytoscape app store (version 1.1.0)
+- network visualization allows us to effectively represent relationships between the genes and gene sets of our results; it also facilitates network analysis, where we can identify sub-nteworks, paths between nodes, and central nodes in the topology
+- the `Cytoscape` tool will translate our `GSEA` results into a network of gene sets as nodes and form connections between sets based on genes in common
+
+### Basic Map
+- we will use the `GSEA` run performed prior to generate the enrichment map with the following parameters:
+- note that the optional classes parameter is omitted
+
+**GSEA Enrichment Map Parameters**
+- name: aa_vs_healthy
+- analysis type: GSEA
+- Enrichments (positive): `~/projects/gsea_results/aa_vs_healthy.GseaPreranked.1772746541462/gsea_report_for_na_neg_1772746541462.tsv`
+- Enrichments (negative): `~/projects/gsea_results/aa_vs_healthy.GseaPreranked.1772746541462/gsea_report_for_na_neg_1772746541462.tsv`
+- GMT File: `~/projects/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt`
+- Ranks File: `~/projects/aa_vs_healthy.rnk`
+- Expression Data: `~/projects/aa_normalized_data.csv`
+- Phenotypes: AA (Up), Healthy (Down)
+- FDR q-value cutoff: 0.05
+
+- building this enrichment map will create a rough, unformatted map
+
+```{r, message = FALSE, warning = FALSE}
+knitr::include_graphics("figures/rough_map.png")
+```
+- inspecting our map's metadata prior to manual layout, we see that there are 104 nodes and 1305 edges
+
+### Final Map
+
+- to format our final enrichment map, we must annotate and manually format it
+- we used the AutoAnnotate, annotation, and style panels to format the final enrichment map with the following parameters
+
+- Clusters
+  - Cluster Creation: Use clusterMaker2 App
+  - Layout network to minimize cluster overlap: yes
+  - Label Creation: Use WordCloud app (most frequent words in cluster and adjacent words)
+  - Max words per label: 3
+  - Minimum word occurrence: 1
+  - Adjacent word bonus: 8
+
+- Styling:
+- label fond size: 12
+- (node) size: 15
+- Label Position: (manually inputted to below the node)
+- Label Background Colour: light green
+- Label Background Shape: rounded rectangle
+- Repressed Pathways box: light blue, border width of 1
+- Activated Pathways box: light red, border width of 1
+
+```{r, message = FALSE, warning = FALSE}
+knitr::include_graphics("figures/enrichment_map.png")
+```
+
+## Theme Network
+- we further collapse our final enrichment map into a theme network by pulling only the cluster names that are present 
+
+```{r, message = FALSE, warning = FALSE}
+knitr::include_graphics("figures/theme_network.png")
 ```
