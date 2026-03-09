@@ -166,6 +166,8 @@ ora_results <- ora_gprofiler_results$result %>%
 
 ## 3. Non-Thresholded Gene Set Enrichment Analysis
 
+### 3.1 GSEA Analysis
+
 - in contrast to over-representation analysis that uses a threshold to define sets of upregulated and downregulated genes, non-thresholded gene set enrichment analysis uses all genes that are differentially expressed and ranks them by a differential statistic
 - we will rank our differentially expressed genes, as outputted by our analysis in assignment 1, by p-value and fold-change to create a signed ranking score
 
@@ -273,7 +275,7 @@ cat(sprintf(
 - this is versus 1646 out of 4894 gene sets are upregulated in our control state
 - furthermore, we see that our gene set size filters (15-200) filtered out 14077 out of 18971 gene sets, resulting in the remaining 4894 used in our analysis
 
-## Enrichment Map
+### 3.2 Enrichment Map
 
 - to better interpret our non-thresholded enrichment results, we will generate an enrichment plot, a specialized type of network plot, using the `Cytoscape` web-tool
 - the 3.10.4 version of the `Cytoscape` application was used over the browser tool
@@ -281,7 +283,7 @@ cat(sprintf(
 - network visualization allows us to effectively represent relationships between the genes and gene sets of our results; it also facilitates network analysis, where we can identify sub-nteworks, paths between nodes, and central nodes in the topology
 - the `Cytoscape` tool will translate our `GSEA` results into a network of gene sets as nodes and form connections between sets based on genes in common
 
-### Basic Map
+#### 3.2.1 Basic Map
 - we will use the `GSEA` run performed prior to generate the enrichment map with the following parameters:
 - note that the optional classes parameter is omitted
 
@@ -303,7 +305,7 @@ knitr::include_graphics("figures/rough_map.png")
 ```
 - inspecting our map's metadata prior to manual layout, we see that there are 104 nodes and 1305 edges
 
-### Final Map
+#### 3.2.2 Final Map
 
 - to format our final enrichment map, we must annotate and manually format it
 - we used the AutoAnnotate, annotation, and style panels to format the final enrichment map with the following parameters
@@ -329,7 +331,7 @@ knitr::include_graphics("figures/rough_map.png")
 knitr::include_graphics("figures/enrichment_map.png")
 ```
 
-## Theme Network
+### 3.3 Theme Network
 - we further collapse our final enrichment map into a theme network by pulling only the cluster names that are present 
 
 ```{r, message = FALSE, warning = FALSE}
