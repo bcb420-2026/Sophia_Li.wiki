@@ -12,6 +12,7 @@ Complete assignment 2 as defined in the handout.
 
 - [5:30 PM -- 6:30 PM, 2026-03-07]: completed non-thresholded, started enrichment map
 - [5:00 PM -- 10:00 PM, 2026-03-08]: completed enrichment map, started interpretation
+- [10:00 AM -- 6:00 PM, 2026-03-10]: completed interpretation, wrote out all sections
 
 # Notes
 
@@ -36,7 +37,9 @@ library(dplyr)
 -   first, we start by importing all packages needed for this analysis
 
 ```{r, message = FALSE, warning = FALSE}
-
+library(gprofiler2)
+library(knitr)
+library(dplyr)
 ```
 
 -   we'll load our normalized counts data, metadata, and differential expression results from assignment 1
@@ -163,6 +166,30 @@ ora_results <- ora_gprofiler_results$result %>%
 ```
 
 - surprisingly, we get five significantly enriched pathways, we would expect there to be none as pathways are typically upregulated or downregulated
+
+### 2.5 Interpretation
+
+#### 2.5.1 Summary of Results
+- thresholded ORA using g:profiler on DE genes from assignment 1 showed pathway activation/repression patterns between non-SAA and healthy samples; exploratory thresholds were FDR < 0.25; log₂FC >1 or <-1; upregulated set had 24 genes; downregulated set had 59 genes
+- upregulated genes hit 8 significant GO BP terms, all immune-related; included B cell activation, proliferation, receptor signaling, general immune/lymphocyte activation
+- downregulated genes hit 8 significant Reactome terms; all EGFR signaling and clathrin-mediated endocytosis
+- full exploratory DE set also hit 5 Reactome terms, overlapping with downregulated set
+
+#### 2.5.2 Analysis by Direction
+- combined gene set mostly reflected downregulated pathways; down genes dominate DE list so enrichment stats stronger
+- analyzing up/down separately shows more relevant pathways: 8 enriched for down genes alone vs 5 when combined
+- genes in a pathway tend to co-express; mixing all DE genes dilutes signal and lowers power; separate analysis recovers biologically meaningful pathways
+
+#### 2.5.3 Comparison with Original Paper's Findings
+- see Zhu et al on Zotero...
+- results broadly match original study; show more mechanistic/upstream regulation feeding into broader outcomes
+- upregulated immune terms (B cell activation, proliferation, receptor signaling, lymphocyte activation) match reported immune/cytokine activation
+- downregulated EGFR signaling and clathrin-mediated endocytosis fits with reduced cell cycle activity and higher cell death susceptibility; clathrin needed for receptor trafficking including EGFR; links to RNA processing changes and broader reprogramming of proliferation/cell fate
+
+#### 2.5.4 Support of Findings
+- supports known AA immune activation patterns, including T/myeloid compartments, antigen presentation, B-cell/lymphocyte activation
+- EGFR signaling down and endocytosis down not previously reported in AA literature but mechanistically consistent; EGFR controls proliferation/survival
+- reduced signaling can impair hematopoiesis and increase immune-mediated damage; both clathrin and non-clathrin endocytosis affect EGFR downstream signaling and fate decisions
 
 ## 3. Non-Thresholded Gene Set Enrichment Analysis
 
@@ -337,3 +364,40 @@ knitr::include_graphics("figures/enrichment_map.png")
 ```{r, message = FALSE, warning = FALSE}
 knitr::include_graphics("figures/theme_network.png")
 ```
+
+### 3.4 Interpretation
+
+#### 3.4.1 Summary of Results
+- performed GSEA on ranked genes; looked at all gene sets w/o a strict cutoff
+- 4894 sets analyzed (filtered out tiny/huge sets): Non-SAA samples: 3248 up, 255 significant, Healthy samples: 1646 up (aka down in non-SAA), 107 significant
+- Cytoscape results: 104 nodes, 1305 edges, big cluster for downregulated stuff (protein translation), smaller clusters for immune stuff (antigen presentation, T cell signaling, receptor signaling, etc.)
+
+#### 3.4.2 Major Network Themes
+- Collapsed map into 28 clusters: 7 repressed, 21 activated
+- Clusters mostly disconnected—functional stuff is separate
+- Repressed = protein translation and biosynthesis (less proliferation/metabolism)
+- Activated = immune processes (antigen presentation, T cell activation, receptor signaling)
+- Some small activated clusters (lipoprotein response, differentiation) might be interesting/new
+
+#### 3.4.3 Comparison with Original Paper's Findings
+- Activated immune stuff matches what the original paper found (immune/cytokine signaling up)
+- Paper talked about altered splicing/polyA, not ribosome/translation repression we see; Could be related downstream, but not directly the same
+- Stress-related transcription programs match: translation down, immune signaling up...? double check this
+
+#### 3.4.4 Support of Findings
+- added references to Zotero bibliography
+- Non-SAA shows immune activation (cytotoxic T cells, Th1/Th17, IFN-γ/TNF‑α, antigen presentation in HSPCs); Matches our upregulated immune gene sets
+- Stress responses can suppress translation and biosynthesis while turning on stress genes; the data fits this pattern, though no study directly links splicing defects to translation repression
+- IFN‑γ/TNF‑α-related apoptosis/ferroptosis patterns in AA match our immune signaling clusters
+
+#### 3.4.5 Comparison with Thresholded Analysis
+- see Zhang et al. reference in Zotero
+- Thresholded (ORA) vs non-thresholded (GSEA) mostly agree: immune activation is the big theme
+- ORA spots strong changes in a few genes; GSEA picks up smaller coordinated shifts across many genes
+- ORA found down EGFR and clathrin-mediated endocytosis; GSEA found down protein translation
+- Both approaches together give a fuller picture: adaptive immune activation, clonal expansion, antigen/TCR/BCR signaling
+
+# 4. Conclusion
+- both analysis found immune activation
+- thresholded was more adaptive immune processes; non-thresholded more broad, antigen presentation and remodeling
+- downregulation was more widespread...didn't really agree tbh
