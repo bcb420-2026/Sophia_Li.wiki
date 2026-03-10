@@ -55,6 +55,8 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 6. [G:Profiler](https://github.com/bcb420-2026/Sophia_Li/wiki/Homework-6-%E2%80%90-G:Profiler)
 
+7. [GSEA](https://github.com/bcb420-2026/Sophia_Li/wiki/Homework-7-%E2%80%90-GSEA)
+
 ## Lecture Material
 
 1. [Expression Data](https://github.com/bcb420-2026/Sophia_Li/wiki/Lecture-1-%E2%80%90-Expression-Data)
