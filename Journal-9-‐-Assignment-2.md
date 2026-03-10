@@ -1,10 +1,10 @@
 # Overview
 
-Complete assignment 2 as defined in the handout. Note that the revision history has changed because I changed the title of this journal from "Journal 9 - Pathway and Network Analysis" to "Journal 9 - Assignment 2" as per the comment on my Assignment 1 Quercus submission (make the journal entry more obvious). If proof of recurrent edits across the development log is needed, please email me at _sophiamjia.li@mail.utoronto.ca_ and I can change the journal title to recover the revision history.
+Complete assignment 2 as defined in the handout. Note that the revision history has changed because I changed the title of this journal from "Journal 9 - Pathway and Network Analysis" to "Journal 9 - Assignment 2" as per the comment on my Assignment 1 Quercus submission (make the journal entry more obvious). If proof of recurrent edits across the development log is needed, please email me at _sophiamjia.li@mail.utoronto.ca_ and I can attempt to recover it by cloning the repository.
 
 # Duration
 
-**Estimate:** 20.0 h; **Actual:** ...; **Date Start:** 2026-03-05; **Date End:** ...
+**Estimate:** 20.0 h; **Actual:** 21.0 h; **Date Start:** 2026-03-05; **Date End:** 2026-03-10
 
 # Development Log
 
