@@ -35,9 +35,11 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 6. [Dataset Selection](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-6-%E2%80%90-Dataset-Selection)
 
-7. [Dataset Preprocessing](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-7-%E2%80%90-Dataset-Preprocessing)
+7. [Assignment 1 - Differential Analysis](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-7-%E2%80%90-Dataset-Preprocessing)
 
 8. [Annotation Sources](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-8-%E2%80%90-Annotation-Sources)
+
+9. [Assignment 2 - Pathway and Network Analysis](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-9-%E2%80%90-Assignment-2)
 
 ## Homework Assignments
 
