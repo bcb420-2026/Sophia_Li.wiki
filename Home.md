@@ -41,6 +41,8 @@ Journal entries are numbered chronologically to maintain the flow of progress th
 
 9. [Assignment 2 - Pathway and Network Analysis](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-9-%E2%80%90-Assignment-2)
 
+10. [Assignment 3 - Presentation of Pathway and Network Analysis Results](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-10-%E2%80%90-Assignment-3)
+
 ## Homework Assignments
 
 1. [Docker](https://github.com/bcb420-2026/Sophia_Li/wiki/Journal-%E2%80%90-Docker-Set%E2%80%90up)
