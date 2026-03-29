@@ -21,10 +21,26 @@ Complete assignment 3 as defined in teh handout.
 - add a link to the presentation on my course GitHub repository and the student wiki
 
 ### 2.1 Title Slide
+- include my name, assignment, and title
 
 ### 2.2 Introduction
+- include a brief summary of the dataset and normalization/scoring from the previous assignments
+- included a background and motivation slide, and a pipeline overview slide
+
+#### 2.2.1 Disease Background
+- rare and severe hematologic disorder
+- bone marrow failure and pancytopenia cause deficiency of all blood types
+- symptoms include extreme fatigue, frequent infection, bleeding
+- treatment include transfusions or bone marrow transplants
+
+#### 2.2.2 Dataset Background
+- data taken from Zhu et al. study using single-cell transcriptomics to investigate hematopoietic stem cells in patients with aplastic anemia
+- SuperSet contains three datasets, we focused on the bulk RNA-seq subset
+- GSE165870: bulk RNA-seq of AA and healthy donors; three control, six disease
 
 ### 2.3 Methods
+
+#### 2.3.1 Data Cleaning & Quality Control
 
 ### 2.4 Results
 
