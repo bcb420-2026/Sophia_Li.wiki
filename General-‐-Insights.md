@@ -24,5 +24,3 @@ Document high-level ideas, observations, experiences, and insights with the cour
 - applied to the gene sets identified (output), not the differentially expressed genes (input)
 - explained this during my presentation; probably should have clarified it was applied to the gene sets
 - for presentations, make it clear what the input and output is, and when the threshold is applied
-
-# References
