@@ -18,4 +18,10 @@ Document high-level ideas, observations, experiences, and insights with the cour
 ## 3. RNA-Seq Preprocessing
 - filtering for lowly expressed genes should be performed strictly before normalization
 
+## 4. Enrichment Analysis
+- applying an `FDR` threshold for non-thresholded gene set analysis (GSEA) is different from thresholding the genes themselves
+- applied to the gene sets identified (output), not the differentially expressed genes (input)
+- explained this during my presentation; probably should have clarified it was applied to the gene sets
+- for presentations, make it clear what the input and output is, and when the threshold is applied
+
 # References
