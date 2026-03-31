@@ -4,10 +4,12 @@ Complete assignment 3 as defined in teh handout.
 
 # Duration
 
-**Estimate:** 3.0 h; **Actual:** 2.5 h; **Date Start:** 2026-03-28; **Date End:** 2026-03-29
+**Estimate:** 3.0 h; **Actual:** 5.5 h; **Date Start:** 2026-03-28; **Date End:** 2026-03-31
 
 # Development Log
 - [6:45 PM -- 7:30 PM, 2026-03-29]: began presentation
+- [4:00 PM -- 10:00 PM, 2026-03-30]: rough draft, everything but insights and interpretation
+- [12:00 PM -- 4:00 PM, 2026-03-31]: finished presentation
 
 # Notes
 
