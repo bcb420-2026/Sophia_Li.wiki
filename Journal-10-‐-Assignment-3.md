@@ -40,9 +40,38 @@ Complete assignment 3 as defined in teh handout.
 - SuperSet contains three datasets, we focused on the bulk RNA-seq subset
 - GSE165870: bulk RNA-seq of AA and healthy donors; three control, six disease
 
+#### 2.2.3 Motivations
+- treatment limited to management, nothing is curative
+- severe cases can be life-threatening
+- existing studies are observational; limited comprehensive expression studies (except original)
+
 ### 2.3 Methods
 
 #### 2.3.1 Data Cleaning & Quality Control
+- filter lowly expressed genes using `edgeR::filterByExpr()`
+- minimum three samples for the smallest group aka control group
+- 54.3% retention: 20234 -> 10983
+- sufficient (?) coverage for downstream
+- remove technical outlier aka `Ctrl7` cause it accounted for more than 50% variance
+
+#### 2.3.2 Normalization
+- TMM normalization using `edgeR::calcNormFactors()` to account for library composition
+- better for noisier datasets (?)
+
+#### 2.3.3 Differential Expression Analysis
+- analysis using `edgeR::glmQLFTest()` using `p-value < 0.05` and `|logFC| > 1`; standard thresholds
+- also tried p-value and FDR thresholds, ended up choosing `FDR < 0.25` for exploratory
+- eight significant hits with `FDR < 0.05`
+
+#### 2.3.4 Thresholded Over-Representation Analysis
+- eight gene sets enriched for upregulated and downregulated each; immune, signaling
+- used `FDR < 0.25` threshold with `gProfiler2::gost()`; geneset must be 5 to 200
+- GOBP, Reactome, KEGG for broader coverage
+
+#### 2.3.5 Non-Thresholded Geneset Enrichment Analysis
+- used `GSEA CLI` using `FDR < 0.25` and genesets between 15 to 200; 1000 permutations, weighted scoring scheme
+- Bader Lab geneset release September 1, 2025
+- Ranking score using magnitude of p-value and direction of logFC
 
 ### 2.4 Results
 
