@@ -72,14 +72,35 @@ Complete assignment 3 as defined in teh handout.
 - used `GSEA CLI` using `FDR < 0.25` and genesets between 15 to 200; 1000 permutations, weighted scoring scheme
 - Bader Lab geneset release September 1, 2025
 - Ranking score using magnitude of p-value and direction of logFC
+- total gene sets 18971 (double check this...)
+- non-SAA (225) and healthy (107) after `logFC` division and `FDR < 0.25`
 
 ### 2.4 Results
 
+#### 2.4.1 Enrichment Results
+- 104 nodes, 1305 edges, 99.7% coefficients
+- include the AutoAnnotate parameters? like FDR cutoff?
+- add the enrichment map and summarize into a table...in presentation just talk about top three maybe?
+
+#### 2.4.2 Major Themes
+- integrative upregulation of B- and T-cell activation
+- systemic suppression of EGFR signaling and endocytosis pathways
+- activated: adaptive immune response (T-cell activation, antigen presentation, receptor signaling)
+- suppressed: metabolic slowdown (inhibited protein translation, reduced proliferation)
+
 ### 2.5 Comparison
+- pro: largely consistent and complementary w/overarching theme of adaptive immune activation
+- cons: direct comparison not straightforward (nor) meaningful? diff statistical frameworks
+- ORA is more driven by the strongest genes, GSEA more coordinated shifts
+- GSEA detects more subtle shifts aka the protein translation not in the original paper
 
 ### 2.6 Key Insights
+- largely agrees: immune-driven model, chronic inflammatory environment in non-SAA anemia
+- summarized by immune activation and stress response
+- novel finding of translational repression
 
 ### 2.7 Deep Dive (Post-analysis)
+- ran out of time (presentation running too long)
 
 ## 3. Peer Evaluation
 - hand in per-week evaluations on quercus
